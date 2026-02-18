@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #0a0a0a;
+  --color-dark-2: #111111;
+  --color-dark-3: #1a1a1a;
+  --color-dark-4: #222222;
+  --color-surface: #2a2a2a;
+  --color-border: #333333;
+  --color-border-2: #444444;
+
+  --color-white: #fafafa;
+  --color-muted: #999999;
+  --color-subtle: #666666;
+  --color-faint: #444444;
+
+  --color-accent: #ff5c00;
+  --color-accent-light: #ff7a33;
+  --color-accent-dim: rgba(255, 92, 0, 0.12);
+  --color-accent-glow: rgba(255, 92, 0, 0.06);
+
+  --color-brutal-yellow: #ffe600;
+  --color-brutal-blue: #0066ff;
+  --color-brutal-pink: #ff00aa;
+  --color-brutal-green: #00ff88;
+
+  --font-mono: 'Space Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+/* Tailwind v4 Preflight already handles resets.
+   Only keep box-sizing as extra safety. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) var(--color-dark);
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--color-dark);
+  color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brutal-yellow);
+  color: var(--color-dark);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 0;
+}
+
+/* ============================
+   BRUTALIST UTILITY CLASSES
+   ============================ */
+
+/* Brutal border — thick, black, offset shadow */
+.brutal-border {
+  border: 3px solid var(--color-white);
+  box-shadow: 6px 6px 0px var(--color-accent);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.brutal-border:hover {
+  box-shadow: 8px 8px 0px var(--color-accent);
+  transform: translate(-2px, -2px);
+}
+
+.brutal-border-accent {
+  border: 3px solid var(--color-accent);
+  box-shadow: 6px 6px 0px var(--color-white);
+}
+
+.brutal-border-accent:hover {
+  box-shadow: 8px 8px 0px var(--color-white);
+  transform: translate(-2px, -2px);
+}
+
+/* Brutal cards */
+.brutal-card {
+  border: 2px solid var(--color-white);
+  box-shadow: 4px 4px 0px var(--color-accent);
+  background: var(--color-dark-2);
+  transition: all 0.2s ease;
+}
+
+.brutal-card:hover {
+  box-shadow: 6px 6px 0px var(--color-accent);
+  transform: translate(-2px, -2px);
+}
+
+.brutal-card-sm {
+  border: 2px solid var(--color-border-2);
+  box-shadow: 3px 3px 0px var(--color-accent);
+  background: var(--color-dark-2);
+  transition: all 0.2s ease;
+}
+
+.brutal-card-sm:hover {
+  box-shadow: 5px 5px 0px var(--color-accent);
+  transform: translate(-1px, -1px);
+  border-color: var(--color-white);
+}
+
+/* Brutal buttons */
+.brutal-btn {
+  border: 3px solid var(--color-dark);
+  box-shadow: 4px 4px 0px var(--color-dark);
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.brutal-btn:hover {
+  box-shadow: 6px 6px 0px var(--color-dark);
+  transform: translate(-2px, -2px);
+}
+
+.brutal-btn:active {
+  box-shadow: 0px 0px 0px var(--color-dark);
+  transform: translate(4px, 4px);
+}
+
+/* Custom cursor */
+.cursor-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s, height 0.15s, background 0.15s;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-accent);
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s;
+  opacity: 0.6;
+}
+
+.cursor-dot.hovering {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 92, 0, 0.15);
+}
+
+.cursor-ring.hovering {
+  width: 64px;
+  height: 64px;
+  border-color: var(--color-brutal-yellow);
+  opacity: 0.4;
+}
+
+/* Noise overlay */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================
+   ANIMATIONS
+   ============================ */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 92, 0, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 12px 4px rgba(255, 92, 0, 0.2);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes glitch-1 {
+
+  0%,
+  100% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, 2px);
+  }
+
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(1px, -3px);
+  }
+
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(-1px, 1px);
+  }
+
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(3px, -2px);
+  }
+
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(-3px, 1px);
+  }
+}
+
+@keyframes glitch-2 {
+
+  0%,
+  100% {
+    clip-path: inset(65% 0 13% 0);
+    transform: translate(2px, -1px);
+  }
+
+  20% {
+    clip-path: inset(17% 0 63% 0);
+    transform: translate(-2px, 3px);
+  }
+
+  40% {
+    clip-path: inset(79% 0 2% 0);
+    transform: translate(1px, -1px);
+  }
+
+  60% {
+    clip-path: inset(40% 0 43% 0);
+    transform: translate(-3px, 2px);
+  }
+
+  80% {
+    clip-path: inset(88% 0 1% 0);
+    transform: translate(3px, -3px);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    top: -10%;
+  }
+
+  100% {
+    top: 110%;
+  }
+}
+
+@keyframes brutal-shake {
+
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  25% {
+    transform: translate(-2px, 1px);
+  }
+
+  50% {
+    transform: translate(2px, -1px);
+  }
+
+  75% {
+    transform: translate(-1px, -1px);
+  }
+}
+
+/* Magnetic effect */
+.magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Striped backgrounds */
+.striped-bg {
+  background-image: repeating-linear-gradient(-45deg,
+      transparent,
+      transparent 5px,
+      rgba(255, 92, 0, 0.05) 5px,
+      rgba(255, 92, 0, 0.05) 10px);
+}
+
+/* Brutal divider */
+.brutal-divider {
+  height: 4px;
+  background: repeating-linear-gradient(90deg,
+      var(--color-accent) 0px,
+      var(--color-accent) 8px,
+      transparent 8px,
+      transparent 16px);
+}
+
+/* Hide cursors on mobile */
+@media (max-width: 768px) {
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
