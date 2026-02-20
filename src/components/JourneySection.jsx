@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader'
 const STUDIES = [
     { year: '2019 — 2022', title: 'SMP Negeri 1 Bangsri', desc: 'Junior High School', current: false },
     { year: '2022 — 2025', title: 'SMK Raden Umar Said', desc: 'Vocational High School — Software Engineering', current: false },
-    { year: '2025 — Present', title: 'Diponegoro University', desc: 'Upcoming Student', current: true },
+    { year: '2025 — Present', title: 'Diponegoro University', desc: 'Computer Science / Informatics Student', current: true },
 ]
 
 const EXPERIENCE = [
@@ -12,6 +12,12 @@ const EXPERIENCE = [
         title: 'Junior Backend Developer',
         desc: 'Building server-side logic, database integrations, and REST APIs using Laravel and Flask.',
         current: true,
+    },
+    {
+        year: '2024 — 2025',
+        title: 'Intern Fullstack Developer',
+        desc: 'Building Fullstack Web Application for Kentdevon Industries, a company that specializes in manufacturing and exporting furniture.',
+        current: false,
     },
 ]
 

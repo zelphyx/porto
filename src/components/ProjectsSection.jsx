@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import SectionHeader from './SectionHeader'
 
 const PROJECTS = [
@@ -9,6 +9,7 @@ const PROJECTS = [
         desc: 'Furniture e-commerce platform built for Kentdevon Industries. Features product catalog, cart system, and order management with clean admin dashboard.',
         tech: ['Figma', 'Laravel', 'MySQL'],
         color: '#ff5c00',
+        image: '/projects/solidwood.png',
     },
     {
         num: '02',
@@ -17,6 +18,7 @@ const PROJECTS = [
         desc: 'E-commerce platform for direct furniture sales. Includes product management, user authentication, and responsive design across all devices.',
         tech: ['Figma', 'Laravel', 'MySQL'],
         color: '#ffe600',
+        image: '/projects/directfurniture.png',
     },
     {
         num: '03',
@@ -25,11 +27,31 @@ const PROJECTS = [
         desc: 'Boarding house booking platform for SMK Raden Umar Said students. API architecture, reservation logic, and database management.',
         tech: ['Laravel', 'REST API', 'MySQL'],
         color: '#00ff88',
+        image: '/projects/nearus.png',
+    },
+    {
+        num: '04',
+        type: 'Mobile',
+        title: 'Ruang',
+        desc: 'Crowdfunding mobile application designed for Diponegoro University students. Enables students to create, discover, and support campus-related funding campaigns with intuitive UI/UX.',
+        tech: ['Flutter', 'Figma'],
+        color: '#7c4dff',
+        image: '/projects/ruang.png',
+    },
+    {
+        num: '05',
+        type: 'Backend + AI',
+        title: 'Glucoin',
+        desc: 'Health-conscious web platform for early diabetes detection, blood sugar monitoring, and food nutrition analysis. Powered by deep learning models and LLM for intelligent health insights.',
+        tech: ['NestJS', 'Prisma', 'MySQL', 'Python', 'Deep Learning', 'LLM'],
+        color: '#00e5ff',
+        image: '/projects/glucoin.png',
     },
 ]
 
 function ProjectCard({ project }) {
     const cardRef = useRef(null)
+    const [imgError, setImgError] = useState(false)
 
     return (
         <div
@@ -44,20 +66,47 @@ function ProjectCard({ project }) {
             {/* Top accent line */}
             <div className="h-[5px] w-full" style={{ background: project.color }} />
 
+            {/* Screenshot preview */}
+            {project.image && !imgError && (
+                <div className="relative w-full h-[260px] max-sm:h-[180px] overflow-hidden bg-dark-4 border-b-3 border-border">
+                    <img
+                        src={project.image}
+                        alt={`${project.title} screenshot`}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        onError={() => setImgError(true)}
+                    />
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-2 via-transparent to-transparent opacity-60" />
+                    {/* Corner badge */}
+                    <span className="absolute top-4 right-4 font-mono text-[0.55rem] tracking-[3px] uppercase px-3 py-1.5 font-bold border-2 backdrop-blur-sm bg-dark/70"
+                        style={{ color: project.color, borderColor: project.color }}>
+                        {project.type}
+                    </span>
+                </div>
+            )}
+
             <div className="p-8 max-sm:p-6">
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4 mb-6">
                     <div>
-                        <div className="flex items-center gap-3 mb-3">
-                            <span className="font-mono text-[0.6rem] tracking-[3px] uppercase px-3 py-1.5 font-bold border-2"
-                                style={{ color: project.color, borderColor: project.color, background: `${project.color}15` }}>
-                                {project.type}
-                            </span>
-                            <span className="font-mono text-[0.55rem] text-subtle tracking-[2px]">#{project.num}</span>
+                        {/* Show type badge inline only if no image */}
+                        {(!project.image || imgError) && (
+                            <div className="flex items-center gap-3 mb-3">
+                                <span className="font-mono text-[0.6rem] tracking-[3px] uppercase px-3 py-1.5 font-bold border-2"
+                                    style={{ color: project.color, borderColor: project.color, background: `${project.color}15` }}>
+                                    {project.type}
+                                </span>
+                                <span className="font-mono text-[0.55rem] text-subtle tracking-[2px]">#{project.num}</span>
+                            </div>
+                        )}
+                        <div className="flex items-center gap-3">
+                            <h3 className="font-mono text-2xl font-bold tracking-tight uppercase group-hover:text-accent transition-colors max-sm:text-xl">
+                                {project.title}
+                            </h3>
+                            {project.image && !imgError && (
+                                <span className="font-mono text-[0.55rem] text-subtle tracking-[2px]">#{project.num}</span>
+                            )}
                         </div>
-                        <h3 className="font-mono text-2xl font-bold tracking-tight uppercase group-hover:text-accent transition-colors max-sm:text-xl">
-                            {project.title}
-                        </h3>
                     </div>
 
                     {/* Large ghost number */}
@@ -69,26 +118,15 @@ function ProjectCard({ project }) {
 
                 <p className="text-muted text-sm leading-[1.85] mb-6 max-w-lg font-mono">{project.desc}</p>
 
-                {/* Tech + Link */}
-                <div className="flex items-center justify-between gap-4 flex-wrap">
-                    <div className="flex flex-wrap gap-2">
-                        {project.tech.map(t => (
-                            <span key={t} className="font-mono text-[0.6rem] tracking-[2px] uppercase px-3 py-1.5
-                                       bg-dark-4 text-muted border-2 border-border font-bold
-                                       group-hover:border-accent/30 transition-colors">
-                                {t}
-                            </span>
-                        ))}
-                    </div>
-
-                    <a href="#" data-hover
-                        className="flex items-center gap-2 text-muted text-xs font-mono tracking-[3px] uppercase font-bold
-                           px-4 py-2 border-2 border-border
-                           transition-all duration-200 hover:bg-accent hover:text-dark hover:border-accent
-                           hover:shadow-[3px_3px_0px_var(--color-dark)]">
-                        View
-                        <i className="fa-solid fa-arrow-right text-[0.6rem] transition-transform duration-200 group-hover:translate-x-1" />
-                    </a>
+                {/* Tech tags */}
+                <div className="flex flex-wrap gap-2">
+                    {project.tech.map(t => (
+                        <span key={t} className="font-mono text-[0.6rem] tracking-[2px] uppercase px-3 py-1.5
+                                   bg-dark-4 text-muted border-2 border-border font-bold
+                                   group-hover:border-accent/30 transition-colors">
+                            {t}
+                        </span>
+                    ))}
                 </div>
             </div>
         </div>

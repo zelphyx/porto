@@ -19,6 +19,7 @@ const SKILLS = [
     { name: 'Flask', icon: 'fa-brands fa-python', cat: 'framework', level: 1 },
     { name: 'Java', icon: 'fa-brands fa-java', cat: 'lang', level: 1 },
     { name: 'Firebase', icon: 'fa-solid fa-fire', cat: 'tools', level: 1 },
+    { name: 'NestJS', icon: 'fa-brands fa-node-js', cat: 'framework', level: 2 },
 ]
 
 const LEVEL = {
@@ -57,8 +58,8 @@ export default function About() {
                                 Who am I?
                             </h3>
                             <p className="text-muted leading-[1.9] text-[0.92rem] mb-4 font-mono">
-                                I'm a vocational high school student at{' '}
-                                <span className="text-accent font-bold border-b-2 border-accent">SMK Raden Umar Said Kudus</span>,
+                                I'm an university student at{' '}
+                                <span className="text-accent font-bold border-b-2 border-accent">Diponegoro University</span>,
                                 currently diving deep into backend development. I love turning complex problems into
                                 clean, efficient solutions.
                             </p>
@@ -73,9 +74,9 @@ export default function About() {
                     {/* Stats */}
                     <div data-scroll="slide-right" className="flex flex-col gap-4 max-lg:flex-row max-sm:grid max-sm:grid-cols-3">
                         {[
-                            { val: '3+', label: 'Projects', icon: 'fa-solid fa-code' },
-                            { val: '2+', label: 'Years', icon: 'fa-solid fa-clock' },
-                            { val: '17+', label: 'Skills', icon: 'fa-solid fa-layer-group' },
+                            { val: '5+', label: 'Projects', icon: 'fa-solid fa-code' },
+                            { val: '3+', label: 'Years', icon: 'fa-solid fa-clock' },
+                            { val: '18+', label: 'Skills', icon: 'fa-solid fa-layer-group' },
                         ].map(s => (
                             <div key={s.label} data-hover
                                 className="brutal-card-sm flex-1 p-6 text-center cursor-default group">
