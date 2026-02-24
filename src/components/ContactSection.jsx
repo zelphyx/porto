@@ -71,7 +71,7 @@ export default function Contact() {
                         </div>
 
                         {/* CV Button */}
-                        <a href="#" data-hover
+                        <a href="https://drive.google.com/file/d/15ehTilDdbHEYULt2wRup33d1nWb6n_sr/view?usp=sharing" data-hover
                             className="group inline-flex items-center gap-4 bg-dark-2 border-2 border-accent
                                 px-6 py-4 transition-all duration-200 hover:bg-accent hover:text-dark
                                 shadow-[4px_4px_0px_var(--color-accent)] hover:shadow-[4px_4px_0px_var(--color-white)]
