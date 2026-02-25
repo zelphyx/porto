@@ -54,7 +54,7 @@ export default function Hero() {
                 </span>
             </div>
 
-            <div className="relative z-10 text-center px-6 max-w-[900px] mx-auto pb-36">
+            <div className="relative z-10 text-center px-6 max-w-[900px] mx-auto pt-24 pb-32">
                 {/* Typed greeting */}
                 <div className="hero-greeting mb-8">
                     <span className="font-mono text-sm text-accent tracking-wider inline-block bg-dark-2 border-2 border-accent px-4 py-2">
