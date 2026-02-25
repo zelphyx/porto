@@ -47,6 +47,15 @@ const PROJECTS = [
         color: '#00e5ff',
         image: '/projects/glucoin.png',
     },
+    {
+        num: '06',
+        type: 'Backend',
+        title: 'Ottoman Barbershop',
+        desc: 'Barbershop management system for Ottoman Barbershop. Includes product management, user authentication, and responsive design across all devices.',
+        tech: ['Laravel', 'MySQL', 'Rest API'],
+        color: '#e7007fff',
+        image: '/projects/ottoman.png',
+    },
 ]
 
 function ProjectCard({ project }) {
