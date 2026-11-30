@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
   <rect width="800" height="500" fill="#FFFDF5"/>
-  <rect x="24" y="24" width="752" height="452" fill="#C084FC" stroke="#111111" stroke-width="6"/>
+  <rect x="24" y="24" width="752" height="452" fill="#E9DFC8" stroke="#111111" stroke-width="6"/>
   <rect x="44" y="44" width="712" height="54" fill="#111111"/>
   <circle cx="72" cy="71" r="9" fill="#FF5E5B"/>
   <circle cx="98" cy="71" r="9" fill="#FFD600"/>
-  <circle cx="124" cy="71" r="9" fill="#C6F91F"/>
+  <circle cx="124" cy="71" r="9" fill="#38BDF8"/>
   <text x="155" y="77" fill="#FFFDF5" font-family="monospace" font-size="18" font-weight="700">SUMMIT_PACE // GARUDA_HACKS_BUILD</text>
   <rect x="46" y="120" width="456" height="332" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
   <circle cx="412" cy="186" r="36" fill="#FFD600" stroke="#111111" stroke-width="4"/>
-  <polygon points="76,412 204,228 286,316 378,184 476,412" fill="#C6F91F" stroke="#111111" stroke-width="5" stroke-linejoin="miter"/>
+  <polygon points="76,412 204,228 286,316 378,184 476,412" fill="#FF8A3D" stroke="#111111" stroke-width="5" stroke-linejoin="miter"/>
   <polyline points="116,396 198,278 274,342 378,196" fill="none" stroke="#FF5E5B" stroke-width="5" stroke-dasharray="10,6"/>
   <rect x="68" y="142" width="220" height="36" fill="#111111"/>
   <text x="82" y="165" fill="#FFD600" font-family="monospace" font-size="14" font-weight="700">SUNRISE ETA: 05:24 WIB</text>

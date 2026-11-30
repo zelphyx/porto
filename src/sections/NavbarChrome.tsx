@@ -1,9 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Menu, Terminal, Volume2, VolumeX, X } from "lucide-react";
-import { ACCENT_THEMES } from "@/data/portfolio";
-import { useAccentTheme } from "@/motion/wrappers/MotionProvider";
 import { ScrambleText } from "@/motion/wrappers";
 import { isSfxEnabled, playSfx, setSfxEnabled } from "@/lib/brutalSfx";
 
@@ -15,7 +12,6 @@ const NAV_LINKS = [
 ] as const;
 
 export function NavbarChrome() {
-  const { accent, cycleAccent } = useAccentTheme();
   const gaugeFillRef = useRef<HTMLDivElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sfxOn, setSfxOn] = useState(false);
@@ -52,19 +48,11 @@ export function NavbarChrome() {
     };
   }, []);
 
-  const handleCycleTheme = () => {
-    cycleAccent();
-    playSfx("pop");
-  };
-
   const handleToggleSfx = () => {
     const next = !sfxOn;
     setSfxOn(next);
     setSfxEnabled(next);
   };
-
-  const currentAccentObj =
-    ACCENT_THEMES.find((t) => t.key === accent) ?? ACCENT_THEMES[0];
 
   return (
     <>
@@ -94,16 +82,16 @@ export function NavbarChrome() {
             onClick={() => playSfx("click")}
             className="inline-flex items-center gap-2.5 group shrink-0"
           >
-            <span className="w-8 h-8 bg-[#111111] text-[var(--accent-primary)] border-2 border-[#111111] flex items-center justify-center transition-transform duration-150 group-hover:-rotate-6">
-              <Terminal className="w-4 h-4" aria-hidden="true" />
+            <span className="w-8 h-8 bg-[#111111] text-[var(--accent-primary)] border-2 border-[#111111] flex items-center justify-center font-mono text-xs font-semibold transition-transform duration-150 group-hover:-rotate-6">
+              &gt;_
             </span>
             <div className="flex flex-col">
               <ScrambleText
                 text="ILHAMI.DEV"
-                className="font-display font-bold text-base leading-none tracking-tight uppercase"
+                className="font-display font-medium text-base leading-none tracking-tight uppercase"
               />
-              <span className="font-mono text-[10px] font-bold tracking-[0.12em] uppercase text-[#111111]/60 mt-0.5">
-                @ZELPHYX • v3.0
+              <span className="font-mono text-[10px] font-semibold tracking-[0.12em] uppercase text-[#111111]/60 mt-0.5">
+                @ZELPHYX / v3.0
               </span>
             </div>
           </a>
@@ -116,7 +104,7 @@ export function NavbarChrome() {
                 href={item.href}
                 data-cursor="CLICK"
                 onClick={() => playSfx("click")}
-                className="px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.06em] border-2 border-transparent hover:border-[#111111] hover:bg-[var(--accent-primary)] transition-colors duration-150"
+                className="px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.06em] border-2 border-transparent hover:border-[#111111] hover:bg-[var(--accent-primary)] transition-colors duration-150"
               >
                 <span className="text-[#111111]/45 mr-1">0{idx + 1}.</span>
                 <ScrambleText text={item.label} />
@@ -124,48 +112,29 @@ export function NavbarChrome() {
             ))}
           </nav>
 
-          {/* Right Controls: Tactile SFX Switch + Accent Switcher + Mobile Trigger */}
+          {/* Right Controls: Sound Toggle + Direct Email + Mobile Menu */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleToggleSfx}
               data-cursor="CLICK"
-              aria-label={sfxOn ? "Turn mechanical sound effects off" : "Turn mechanical sound effects on"}
+              aria-label={sfxOn ? "Mute mechanical click audio" : "Enable mechanical click audio"}
               aria-pressed={sfxOn}
-              className={`coarse-hit-target inline-flex items-center gap-1.5 px-2.5 py-1.5 border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow,background-color] duration-150 font-mono text-[11px] font-bold uppercase cursor-pointer ${
-                sfxOn ? "bg-[#C6F91F] text-[#111111]" : "bg-white text-[#111111]/75"
+              className={`coarse-hit-target inline-flex items-center gap-1.5 px-2.5 py-1.5 border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow,background-color] duration-150 font-mono text-[11px] font-semibold uppercase cursor-pointer ${
+                sfxOn ? "bg-[#FFD600] text-[#111111]" : "bg-white text-[#111111]/75"
               }`}
             >
-              {sfxOn ? (
-                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-              ) : (
-                <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
-              )}
-              <span className="hidden sm:inline">{sfxOn ? "SFX ON" : "SFX"}</span>
+              <span>{sfxOn ? "SFX ON" : "SFX OFF"}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleCycleTheme}
+            <a
+              href="#contact"
               data-cursor="CLICK"
-              aria-label={`Cycle accent color theme, current is ${currentAccentObj.label}`}
-              className="coarse-hit-target inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow] duration-150 cursor-pointer"
+              onClick={() => playSfx("click")}
+              className="hidden sm:inline-flex items-center px-3 py-1.5 bg-[#111111] text-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#FFD600] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow] duration-150 font-mono text-[11px] font-semibold uppercase tracking-[0.08em]"
             >
-              <span className="flex items-center gap-1" aria-hidden="true">
-                {ACCENT_THEMES.map((theme) => (
-                  <span
-                    key={theme.key}
-                    style={{ backgroundColor: theme.hex }}
-                    className={`w-3.5 h-3.5 border-[1.5px] border-[#111111] transition-transform ${
-                      theme.key === accent ? "scale-110 ring-1 ring-[#111111]" : "opacity-55"
-                    }`}
-                  />
-                ))}
-              </span>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em]">
-                {currentAccentObj.label}
-              </span>
-            </button>
+              Hire Me -&gt;
+            </a>
 
             {/* Mobile Menu Button */}
             <button
@@ -177,13 +146,9 @@ export function NavbarChrome() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-primary-nav"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="coarse-hit-target md:hidden inline-flex items-center justify-center w-10 h-10 bg-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none cursor-pointer"
+              className="coarse-hit-target md:hidden inline-flex items-center justify-center w-10 h-10 bg-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none cursor-pointer font-mono text-sm font-semibold"
             >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              )}
+              {mobileMenuOpen ? "X" : "="}
             </button>
           </div>
         </div>
@@ -203,12 +168,12 @@ export function NavbarChrome() {
                   playSfx("click");
                   setMobileMenuOpen(false);
                 }}
-                className="coarse-hit-target flex items-center justify-between px-4 py-2.5 font-mono text-xs font-bold uppercase border-2 border-[#111111] bg-white active:bg-[var(--accent-primary)]"
+                className="coarse-hit-target flex items-center justify-between px-4 py-2.5 font-mono text-xs font-semibold uppercase border-2 border-[#111111] bg-white active:bg-[var(--accent-primary)]"
               >
                 <span>
                   0{idx + 1}. {item.label}
                 </span>
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">-&gt;</span>
               </a>
             ))}
           </nav>

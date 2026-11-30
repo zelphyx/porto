@@ -3,11 +3,11 @@
 @theme {
   --color-canvas: #FFFDF5;
   --color-ink: #111111;
-  --color-brutal-lime: #C6F91F;
   --color-brutal-yellow: #FFD600;
   --color-brutal-coral: #FF5E5B;
   --color-brutal-sky: #38BDF8;
-  --color-brutal-violet: #C084FC;
+  --color-brutal-tangerine: #FF8A3D;
+  --color-brutal-sand: #E9DFC8;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -16,23 +16,7 @@
 
 :root {
   --accent-primary: #FFD600;
-  --accent-name: "ELECTRIC YELLOW";
   color-scheme: light;
-}
-
-:root[data-accent="yellow"] {
-  --accent-primary: #FFD600;
-  --accent-name: "ELECTRIC YELLOW";
-}
-
-:root[data-accent="lime"] {
-  --accent-primary: #C6F91F;
-  --accent-name: "ACID LIME";
-}
-
-:root[data-accent="violet"] {
-  --accent-primary: #C084FC;
-  --accent-name: "SOFT VIOLET";
 }
 
 html {
@@ -152,7 +136,7 @@ dialog::backdrop {
   }
 }
 
-/* 3D Flip Card Perspective Helpers (GPU transform only; distinct class name avoids Tailwind v4 collision) */
+/* 3D Flip Card Perspective Helpers */
 .perspective-1000 {
   perspective: 1000px;
 }

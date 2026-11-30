@@ -3,23 +3,14 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  Cpu,
-  Database,
-  Layers,
-  RefreshCw,
-  Terminal as TerminalIcon,
-  Workflow,
-} from "lucide-react";
-import {
   ARCHITECTURE_LAYERS,
   FLIP_STATS,
   TERMINAL_COMMANDS,
-  type AccentKey,
   type FlipStatItem,
   type TerminalCommandKey,
 } from "@/data/portfolio";
 import { BrutalBadge, BrutalWindow } from "@/ui/brutalist-primitives";
-import { TiltCardWrapper, useAccentTheme } from "@/motion/wrappers";
+import { TiltCardWrapper } from "@/motion/wrappers";
 import { playSfx } from "@/lib/brutalSfx";
 
 const COMMAND_KEYS: TerminalCommandKey[] = [
@@ -30,19 +21,12 @@ const COMMAND_KEYS: TerminalCommandKey[] = [
   "contact",
 ];
 
-const LAYER_ICONS = {
-  api: Layers,
-  data: Database,
-  ai: Cpu,
-} as const;
-
 interface TerminalOutputState {
   prompt: string;
   lines: string[];
 }
 
 function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
-  const { setAccent } = useAccentTheme();
   const [selectedChip, setSelectedChip] = useState<TerminalCommandKey | "">("whoami");
   const [output, setOutput] = useState<TerminalOutputState>({
     prompt: TERMINAL_COMMANDS.whoami.prompt,
@@ -84,7 +68,7 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
 
     playSfx("blip");
     const lower = trimmed.toLowerCase();
-    const [cmd, arg] = lower.split(/\s+/);
+    const [cmd] = lower.split(/\s+/);
 
     setHistory((prev) => [trimmed, ...prev.slice(0, 14)]);
     setHistoryIdx(-1);
@@ -107,35 +91,10 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
         lines: [
           "Available commands:",
           "  whoami | stack | github | certs | contact",
-          "  theme <yellow|lime|violet>  — switch live accent theme",
-          "  coffee                      — check caffeine telemetry",
-          "  clear                       — reset console output",
+          "  coffee  : check caffeine telemetry",
+          "  clear   : reset console output",
         ],
       });
-      return;
-    }
-
-    if (cmd === "theme") {
-      const valid: AccentKey[] = ["yellow", "lime", "violet"];
-      if (arg && valid.includes(arg as AccentKey)) {
-        setAccent(arg as AccentKey);
-        playSfx("pop");
-        setOutput({
-          prompt: `ilhami@undip-dev:~$ ${trimmed}`,
-          lines: [
-            `✓ Switched CSS variable --accent-primary -> ${arg.toUpperCase()}`,
-            "> Instant zero-reload theme update applied across the site.",
-          ],
-        });
-      } else {
-        setOutput({
-          prompt: `ilhami@undip-dev:~$ ${trimmed}`,
-          lines: [
-            "Usage: theme <yellow | lime | violet>",
-            "Example: theme lime",
-          ],
-        });
-      }
       return;
     }
 
@@ -143,9 +102,9 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
       setOutput({
         prompt: `ilhami@undip-dev:~$ ${trimmed}`,
         lines: [
-          "☕ Espresso Level: 94% [█████████░]",
-          `🐙 GitHub Sync   : ${publicRepoCount} public repos active on @zelphyx`,
-          "⚡ Status        : Ready to ship NestJS & RAG architectures.",
+          "Espresso Level : 94% [#########.]",
+          `GitHub Sync    : ${publicRepoCount} public repos active on @zelphyx`,
+          "Status         : Ready to ship NestJS & RAG architectures.",
         ],
       });
       return;
@@ -163,7 +122,7 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
       prompt: `ilhami@undip-dev:~$ ${trimmed}`,
       lines: [
         `zsh: command not found: ${cmd}`,
-        "Try `help`, `whoami`, `github`, `stack`, `theme lime`, or `coffee`.",
+        "Try `help`, `whoami`, `github`, `stack`, or `coffee`.",
       ],
     });
   };
@@ -196,12 +155,12 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
 
   return (
     <BrutalWindow
-      title="TERMINAL.SH — interactive zsh"
+      title="TERMINAL.SH / interactive zsh"
       headerTone="yellow"
       bodyTone="ink"
       className="h-full"
       rightSlot={
-        <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#111111] text-[#FFD600]">
+        <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 bg-[#111111] text-[#FFD600]">
           TYPE OR CLICK
         </span>
       }
@@ -222,9 +181,9 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
               onClick={() => executeCommand(cmdKey)}
               data-cursor="CLICK"
               aria-pressed={isSelected}
-              className={`coarse-hit-target px-3 py-1.5 font-mono text-xs font-bold uppercase border-2 transition-colors cursor-pointer ${
+              className={`coarse-hit-target px-3 py-1.5 font-mono text-xs font-semibold uppercase border-2 transition-colors cursor-pointer ${
                 isSelected
-                  ? "bg-[#C6F91F] text-[#111111] border-[#C6F91F]"
+                  ? "bg-[#FFD600] text-[#111111] border-[#FFD600]"
                   : "bg-[#1a1a1a] text-[#FFFDF5] border-[#FFFDF5]/35 hover:border-[#FFD600] hover:text-[#FFD600]"
               }`}
             >
@@ -237,12 +196,12 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
       {/* Console Output + Live Typeable Prompt */}
       <div className="flex-1 bg-[#0a0a0a] border-2 border-[#FFFDF5]/20 p-4 min-h-[215px] flex flex-col justify-between gap-4">
         <div>
-          <p className="font-mono text-xs sm:text-sm font-bold text-[#38BDF8] mb-2.5">
+          <p className="font-mono text-xs sm:text-sm font-semibold text-[#38BDF8] mb-2.5">
             {output.prompt}
           </p>
           <pre
             aria-live="polite"
-            className="font-mono text-xs sm:text-[13px] leading-relaxed text-[#C6F91F] whitespace-pre-wrap break-words"
+            className="font-mono text-xs sm:text-[13px] leading-relaxed text-[#FFFDF5]/90 whitespace-pre-wrap break-words"
           >
             <code>{fullOutput.slice(0, visibleChars)}</code>
           </pre>
@@ -255,7 +214,7 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
         >
           <label
             htmlFor="brutal-terminal-input"
-            className="font-mono text-xs font-bold text-[#FFD600] shrink-0"
+            className="font-mono text-xs font-semibold text-[#FFD600] shrink-0"
           >
             $
           </label>
@@ -265,16 +224,16 @@ function MiniTerminalWindow({ publicRepoCount }: { publicRepoCount: number }) {
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="type 'help', 'theme lime', 'github', or 'coffee'..."
+            placeholder="type 'help', 'github', 'stack', or 'coffee'..."
             aria-label="Run interactive terminal command"
             className="w-full bg-transparent text-[#FFFDF5] placeholder:text-[#FFFDF5]/40 font-mono text-xs sm:text-[13px] outline-none"
           />
           <button
             type="submit"
             data-cursor="CLICK"
-            className="px-2.5 py-1 bg-[#FFD600] text-[#111111] font-mono text-[10px] font-bold uppercase cursor-pointer shrink-0 hover:bg-[#C6F91F] transition-colors"
+            className="px-2.5 py-1 bg-[#FFD600] text-[#111111] font-mono text-[10px] font-semibold uppercase cursor-pointer shrink-0 hover:bg-[#FF8A3D] transition-colors"
           >
-            RUN ⏎
+            RUN
           </button>
         </form>
       </div>
@@ -298,29 +257,28 @@ function InteractiveArchitectureCard() {
         bodyTone="white"
         className="h-full"
         rightSlot={
-          <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#FFFDF5] border border-[#111111]">
-            3D TILT • CLICK LAYER
+          <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 bg-[#FFFDF5] border border-[#111111]">
+            3D TILT / CLICK LAYER
           </span>
         }
         bodyClassName="p-5 flex flex-col justify-between gap-4"
       >
         <div>
-          <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight mb-1.5">
+          <h3 className="font-display font-medium text-xl sm:text-2xl uppercase tracking-tight mb-1.5">
             Backend Discipline Meets Applied AI
           </h3>
           <p className="text-sm text-[#111111]/80 leading-relaxed">
             Informatics undergraduate at{" "}
-            <strong className="font-bold underline decoration-2 decoration-[#FF5E5B]">
+            <strong className="font-semibold underline decoration-2 decoration-[#FF5E5B]">
               Universitas Diponegoro (UNDIP)
             </strong>{" "}
-            building modular APIs, data pipelines, and grounded AI services.
+            building modular APIs, data pipelines, and grounded retrieval services.
           </p>
         </div>
 
         {/* Clickable Interactive Architecture Layers */}
         <div className="space-y-2" role="group" aria-label="Inspect architecture layer">
           {ARCHITECTURE_LAYERS.map((layer) => {
-            const Icon = LAYER_ICONS[layer.id as keyof typeof LAYER_ICONS] ?? Layers;
             const isSelected = layer.id === activeLayerId;
             return (
               <button
@@ -340,20 +298,20 @@ function InteractiveArchitectureCard() {
               >
                 <span
                   style={{ backgroundColor: layer.badgeBg }}
-                  className="w-8 h-8 border-2 border-[#111111] flex items-center justify-center shrink-0"
+                  className="w-8 h-8 border-2 border-[#111111] flex items-center justify-center shrink-0 font-mono text-xs font-semibold"
                 >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
+                  {layer.code}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-xs font-bold uppercase text-[#111111]">
+                  <p className="font-mono text-xs font-semibold uppercase text-[#111111]">
                     {layer.title}
                   </p>
                   <p className="font-mono text-[11px] text-[#111111]/70 truncate">
                     {layer.subtitle}
                   </p>
                 </div>
-                <span className="font-mono text-[10px] font-bold uppercase shrink-0">
-                  {isSelected ? "●" : "→"}
+                <span className="font-mono text-[10px] font-semibold uppercase shrink-0">
+                  {isSelected ? "[ON]" : "->"}
                 </span>
               </button>
             );
@@ -363,11 +321,8 @@ function InteractiveArchitectureCard() {
         {/* Live Swappable Code Snippet Preview */}
         <div className="bg-[#111111] text-[#FFFDF5] border-2 border-[#111111] p-3">
           <div className="flex items-center justify-between font-mono text-[10px] text-[#FFD600] uppercase mb-1.5">
-            <span className="inline-flex items-center gap-1">
-              <Workflow className="w-3 h-3" aria-hidden="true" />
-              {activeLayer.snippetTitle}
-            </span>
-            <span className="text-[#C6F91F]">ACTIVE LAYER</span>
+            <span>{activeLayer.snippetTitle}</span>
+            <span className="text-[#38BDF8]">ACTIVE LAYER</span>
           </div>
           <pre className="font-mono text-[11px] leading-relaxed text-[#FFFDF5]/90 overflow-x-auto">
             <code>{activeLayer.snippet}</code>
@@ -400,7 +355,6 @@ function FlippableStatCard({
         aria-label={`${stat.label}: ${metricOverride ?? stat.metric}. Activate to flip card details.`}
         className="w-full h-full text-left cursor-pointer block focus-visible:outline-3 focus-visible:outline-[#111111]"
       >
-        {/* CSS Grid col-start-1 row-start-1 ensures front & back share identical height without clipping */}
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ type: "spring", stiffness: 280, damping: 24 }}
@@ -412,40 +366,39 @@ function FlippableStatCard({
             className="col-start-1 row-start-1 backface-hidden border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] p-5 sm:p-6 flex flex-col justify-between gap-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#FFFDF5] border-2 border-[#111111]">
+              <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 bg-[#FFFDF5] border-2 border-[#111111]">
                 {stat.badge}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase bg-[#111111] text-[#FFFDF5] px-2 py-0.5">
-                <RefreshCw className="w-3 h-3" aria-hidden="true" />
+              <span className="font-mono text-[10px] font-semibold uppercase bg-[#111111] text-[#FFFDF5] px-2 py-0.5">
                 FLIP
               </span>
             </div>
 
             <div className="py-1">
-              <span className="block font-display font-bold text-5xl tracking-[-0.04em] leading-none text-[#111111]">
+              <span className="block font-display font-medium text-5xl tracking-[-0.04em] leading-none text-[#111111]">
                 {metricOverride ?? stat.metric}
               </span>
-              <span className="block font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#111111] mt-2">
+              <span className="block font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#111111] mt-2">
                 {stat.label}
               </span>
             </div>
 
-            <span className="font-mono text-[11px] font-bold text-[#111111]/75 underline decoration-2 underline-offset-4">
-              Click to flip details →
+            <span className="font-mono text-[11px] font-semibold text-[#111111]/75 underline decoration-2 underline-offset-4">
+              Click to flip details -&gt;
             </span>
           </div>
 
           {/* Back Face */}
           <div className="col-start-1 row-start-1 backface-hidden flip-back-face bg-[#FFFDF5] border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] p-5 sm:p-6 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between gap-2 border-b-2 border-[#111111] pb-2">
-              <span className="font-mono text-[11px] font-bold uppercase text-[#111111]">
+              <span className="font-mono text-[11px] font-semibold uppercase text-[#111111]">
                 {stat.backTitle}
               </span>
               <span
                 style={{ backgroundColor: stat.accentBg }}
-                className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 border-2 border-[#111111] shrink-0"
+                className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 border-2 border-[#111111] shrink-0"
               >
-                BACK ↺
+                BACK
               </span>
             </div>
 
@@ -453,7 +406,7 @@ function FlippableStatCard({
               {stat.backItems.map((item) => (
                 <li
                   key={item}
-                  className="font-sans text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug flex items-start gap-2"
+                  className="font-sans text-xs sm:text-[13px] font-medium text-[#111111] leading-snug flex items-start gap-2"
                 >
                   <span
                     aria-hidden="true"
@@ -464,7 +417,7 @@ function FlippableStatCard({
               ))}
             </ul>
 
-            <span className="font-mono text-[10px] font-bold uppercase text-[#111111]/55">
+            <span className="font-mono text-[10px] font-semibold uppercase text-[#111111]/55">
               Click to return
             </span>
           </div>
@@ -488,23 +441,22 @@ export function AboutBentoSection({
         {/* Section Header */}
         <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <BrutalBadge tone="violet" size="sm" flat className="mb-3">
-              <TerminalIcon className="w-3.5 h-3.5" aria-hidden="true" />
+            <BrutalBadge tone="sand" size="sm" flat className="mb-3">
               <span>01 // ABOUT &amp; RETRO OS BENTO</span>
             </BrutalBadge>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-[-0.03em] leading-[1.02]">
+            <h2 className="font-display font-medium text-3xl sm:text-5xl uppercase tracking-[-0.03em] leading-[1.02]">
               ENGINEERED FROM THE{" "}
-              <span className="bg-[#C6F91F] px-2 border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] inline-block">
+              <span className="bg-[#FF8A3D] px-2 border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] inline-block">
                 SCHEMA UP.
               </span>
             </h2>
           </div>
           <p className="font-mono text-xs sm:text-[13px] max-w-sm text-[#111111]/75 border-l-[3px] border-[#111111] pl-3.5">
-            Type real commands in the console (try <code className="font-bold">theme lime</code>), click layers to inspect code, or flip any stat tile.
+            Type commands in the console (try <code className="font-semibold">github</code> or <code className="font-semibold">coffee</code>), click layers to inspect code, or flip any stat tile.
           </p>
         </div>
 
-        {/* Top Asymmetric Bento Row (No opacity-0 wrapper that hides sections!) */}
+        {/* Top Asymmetric Bento Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-stretch">
           <div className="lg:col-span-7 flex flex-col">
             <MiniTerminalWindow publicRepoCount={publicRepoCount} />
@@ -515,7 +467,7 @@ export function AboutBentoSection({
           </div>
         </div>
 
-        {/* Bottom Row: 3 Auto-Sized Flippable Stat Cards (Unflattened 3D Context) */}
+        {/* Bottom Row: 3 Auto-Sized Flippable Stat Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {FLIP_STATS.map((stat) => (
             <div key={stat.id} className="h-full">

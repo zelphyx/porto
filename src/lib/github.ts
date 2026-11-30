@@ -29,7 +29,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 1,
     name: "IGate-Backend",
-    description: "Backend pemesanan tiket IGATE — NestJS + Prisma + BullMQ + DOKU Payment Gateway",
+    description: "Event ticketing backend for IGATE built with NestJS, Prisma, BullMQ, and DOKU Payment Gateway.",
     htmlUrl: "https://github.com/zelphyx/IGate-Backend",
     homepage: null,
     language: "TypeScript",
@@ -43,7 +43,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 2,
     name: "LeaveLight-IoT",
-    description: "Sensorless Android IoT + ML energy conservation system detecting empty rooms with lights left on",
+    description: "Sensorless Android IoT and ML energy conservation system detecting empty rooms with lights left on.",
     htmlUrl: "https://github.com/zelphyx/LeaveLight-IoT",
     homepage: null,
     language: "Python",
@@ -57,7 +57,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 3,
     name: "AI-Neurocare",
-    description: "Clinical Screening, Gap Detection, AI Insight, and Tele-Rehabilitation Platform",
+    description: "Clinical Screening, Gap Detection, AI Insight, and Tele-Rehabilitation Platform.",
     htmlUrl: "https://github.com/zelphyx/AI-Neurocare",
     homepage: null,
     language: "TypeScript",
@@ -71,7 +71,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 4,
     name: "BaraMomentum_BE",
-    description: "Backend API + CMS untuk website resmi BEM FSM UNDIP 2026 — Kabinet Bara Momentum (NestJS + Prisma + S3)",
+    description: "Backend API and CMS for the official BEM FSM UNDIP 2026 Kabinet Bara Momentum portal (NestJS, Prisma, S3).",
     htmlUrl: "https://github.com/zelphyx/BaraMomentum_BE",
     homepage: null,
     language: "TypeScript",
@@ -85,7 +85,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 5,
     name: "Maternin-AI-Service",
-    description: "AI maternal health risk screening & antenatal triage service (Gemastik XIX RPL — CV + LLM)",
+    description: "Maternal health risk screening and antenatal triage service for Gemastik XIX RPL (CV + LLM).",
     htmlUrl: "https://github.com/zelphyx/Maternin-AI-Service",
     homepage: null,
     language: "Python",
@@ -99,7 +99,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 6,
     name: "KakiDaki-BE",
-    description: "KakiDaki AI mountain climbing preparation platform backend (NestJS + Prisma + Gemini AI + Google Fit + Midtrans)",
+    description: "KakiDaki mountain climbing preparation backend (NestJS, Prisma, Gemini AI, Google Fit, Midtrans).",
     htmlUrl: "https://github.com/zelphyx/KakiDaki-BE",
     homepage: null,
     language: "TypeScript",
@@ -113,7 +113,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 7,
     name: "Glucoin-BE",
-    description: "GlucoIn backend API — NestJS + Prisma + PostgreSQL + WebSockets + Lab OCR + OTP + Gemini AI",
+    description: "GlucoIn backend API built with NestJS, Prisma, PostgreSQL, WebSockets, Lab OCR, OTP, and Gemini AI.",
     htmlUrl: "https://github.com/zelphyx/Glucoin-BE",
     homepage: null,
     language: "TypeScript",
@@ -127,7 +127,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 8,
     name: "Glucoin-AI",
-    description: "GlucoIn Python AI microservice — Computer Vision diabetes detection & LLM diabetes chatbot",
+    description: "GlucoIn Python AI microservice for computer vision diabetes detection and clinical chat.",
     htmlUrl: "https://github.com/zelphyx/Glucoin-AI",
     homepage: null,
     language: "Python",
@@ -141,7 +141,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 9,
     name: "RUANG-FE",
-    description: "Flutter crowdfunding & campus initiative mobile application for Diponegoro University students",
+    description: "Flutter crowdfunding and campus initiative mobile application for Diponegoro University students.",
     htmlUrl: "https://github.com/zelphyx/RUANG-FE",
     homepage: null,
     language: "Dart",
@@ -155,7 +155,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
   {
     id: 10,
     name: "NeaRUS",
-    description: "Boarding house booking & reservation REST API platform for SMK Raden Umar Said students",
+    description: "Boarding house booking and reservation REST API platform for SMK Raden Umar Said students.",
     htmlUrl: "https://github.com/zelphyx/NeaRUS",
     homepage: null,
     language: "PHP",
@@ -171,31 +171,31 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
 // Enrich repos whose GitHub description field is currently empty so cards always read cleanly
 const CURATED_DESCRIPTIONS: Record<string, string> = {
   "IGate-Backend":
-    "Backend pemesanan tiket IGATE — NestJS, Prisma, BullMQ queue workers, & DOKU payment gateway.",
+    "Event ticketing backend for IGATE built with NestJS, Prisma, BullMQ queue workers, and DOKU payment gateway.",
   "LeaveLight-IoT":
-    "Sensorless Android IoT + ML energy conservation system detecting empty rooms with lights still on.",
+    "Sensorless Android IoT and ML energy conservation system detecting empty rooms with lights still on.",
   "AI-Neurocare":
     "Clinical Screening, Gap Detection, AI Insight, and Tele-Rehabilitation Platform (TypeScript + Docker).",
   "BaraMomentum_BE":
-    "Official BEM FSM UNDIP 2026 (Kabinet Bara Momentum) Backend API + CMS with NestJS, Prisma, Argon2, & S3.",
+    "Official BEM FSM UNDIP 2026 (Kabinet Bara Momentum) Backend API and CMS with NestJS, Prisma, Argon2, and S3.",
   "BEMFSM_KABINETBARAMOMENTUM-BE":
     "Initial backend repository for BEM FSM UNDIP Kabinet Bara Momentum web platform.",
   "Maternin-AI-Service":
-    "Gemastik XIX RPL — AI maternal health risk screening & antenatal triage service (Python CV + LLM).",
+    "Gemastik XIX RPL maternal health risk screening and antenatal triage service (Python CV + LLM).",
   "KakiDaki-BE":
-    "KakiDaki AI mountain hiking readiness & training plan backend (NestJS, Prisma, Gemini AI, Google Fit, Midtrans).",
+    "KakiDaki mountain hiking readiness and training plan backend (NestJS, Prisma, Gemini AI, Google Fit, Midtrans).",
   "Glucoin-BE":
-    "GlucoIn core backend (NestJS, Prisma, PostgreSQL, Socket.IO, Lab OCR, OTP verification, & Gemini AI).",
+    "GlucoIn core backend (NestJS, Prisma, PostgreSQL, Socket.IO, Lab OCR, OTP verification, and Gemini AI).",
   "Glucoin-AI":
-    "GlucoIn Python AI microservice powering deep-learning diabetes detection & contextual health chatbot.",
+    "GlucoIn Python AI microservice for deep-learning diabetes detection and contextual health chat.",
   "RUANG-FE":
-    "Flutter mobile crowdfunding & campus campaign app designed for Diponegoro University students.",
+    "Flutter mobile crowdfunding and campus campaign app designed for Diponegoro University students.",
   "intern-backend":
     "Backend API services and schema engineering exercises built in TypeScript.",
   "TugasKelompok_IoT":
-    "Python IoT telemetry & sensor processing project for Informatics coursework at UNDIP.",
+    "Python IoT telemetry and sensor processing project for Informatics coursework at UNDIP.",
   "NeaRUS":
-    "Laravel + MySQL boarding house reservation backend for SMK Raden Umar Said students.",
+    "Laravel and MySQL boarding house reservation backend for SMK Raden Umar Said students.",
 };
 
 interface RawGitHubRepo {

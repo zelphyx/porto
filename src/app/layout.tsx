@@ -6,21 +6,21 @@ import { CustomCursor } from "@/motion/wrappers/CustomCursor";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["400", "500", "600"],
   variable: "--font-space-grotesk",
   display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Ilhami Rizqy R. Astiko | Fullstack, Backend & AI Systems Engineer",
   description:
-    "Portfolio of Ilhami Rizqy Romadzoni Astiko — Fullstack & Backend Engineer and AI/RAG Systems Builder studying Informatics at Universitas Diponegoro (UNDIP).",
+    "Portfolio of Ilhami Rizqy Romadzoni Astiko, Fullstack & Backend Engineer and AI/RAG Systems Builder studying Informatics at Universitas Diponegoro (UNDIP).",
   keywords: [
     "Ilhami Rizqy Romadzoni Astiko",
     "Ilhami Rizqy",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ilhami Rizqy Romadzoni Astiko" }],
   openGraph: {
-    title: "Ilhami Rizqy R. Astiko — Fullstack, Backend & AI Systems Builder",
+    title: "Ilhami Rizqy R. Astiko | Fullstack, Backend & AI Systems Builder",
     description:
-      "Building resilient backends, production fullstack platforms, and applied AI/RAG pipelines.",
+      "Building typed NestJS backends, relational PostgreSQL schemas, and applied computer vision and RAG pipelines.",
     type: "website",
     locale: "en_US",
   },
@@ -59,14 +59,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-accent="yellow"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-[var(--accent-primary)] selection:text-ink">
         <a
           href="#main-content"
-          className="visually-hidden focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#FFD600] focus:text-[#111111] focus:font-mono focus:font-bold focus:text-xs focus:uppercase focus:px-4 focus:py-2.5 focus:border-3 focus:border-[#111111] focus:shadow-[4px_4px_0px_#111111]"
+          className="visually-hidden focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-[#FFD600] focus:text-[#111111] focus:font-mono focus:font-semibold focus:text-xs focus:uppercase focus:px-4 focus:py-2.5 focus:border-3 focus:border-[#111111] focus:shadow-[4px_4px_0px_#111111]"
         >
           Skip to main content
         </a>

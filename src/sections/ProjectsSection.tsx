@@ -2,20 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  ExternalLink,
-  FolderGit2,
-  GitBranch,
-  Layers,
-  List,
-  RefreshCw,
-  Search,
-  Sparkles,
-  Star,
-  X,
-} from "lucide-react";
 import { FEATURED_PROJECTS, type ProjectItem } from "@/data/portfolio";
 import type { GitHubProfileSnapshot, GitHubRepoSummary } from "@/lib/github";
 import {
@@ -30,8 +16,8 @@ type ProjectViewMode = "stack" | "list" | "github";
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#38BDF8",
-  Python: "#C6F91F",
-  Dart: "#C084FC",
+  Python: "#FF8A3D",
+  Dart: "#E9DFC8",
   PHP: "#FF5E5B",
   JavaScript: "#FFD600",
   Java: "#FFD600",
@@ -67,7 +53,6 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
 
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // Map live GitHub repo lookup by repo name for enriching flagship projects
   const repoLookup = useMemo(() => {
     const map = new Map<string, GitHubRepoSummary>();
     for (const r of github.repos) {
@@ -76,7 +61,6 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
     return map;
   }, [github.repos]);
 
-  // Distinct languages for live GitHub filter chips
   const availableLanguages = useMemo(() => {
     const set = new Set<string>();
     for (const r of github.repos) {
@@ -132,7 +116,6 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
     };
   }, []);
 
-  // Open native modal <dialog> when selectedProject is set
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -144,7 +127,6 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
     }
   }, [selectedProject]);
 
-  // Fallback light-dismiss for browsers without native HTMLDialogElement.prototype.closedBy (e.g. Safari)
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -239,23 +221,21 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
       className="px-4 sm:px-6 py-12 sm:py-16 border-t-[3px] border-[#111111]"
     >
       <div className="max-w-6xl mx-auto">
-        {/* Header + 3-Way View Switcher (Stack / List / Live GitHub) */}
+        {/* Header + 3-Way View Switcher (Stack / Index / Live GitHub) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <BrutalBadge tone="coral" size="sm" flat>
-                <FolderGit2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>02 // SELECTED &amp; GITHUB PROJECTS</span>
               </BrutalBadge>
-              <BrutalBadge tone="lime" size="sm" flat>
-                <GitBranch className="w-3 h-3" aria-hidden="true" />
+              <BrutalBadge tone="sand" size="sm" flat>
                 <span>
-                  @{github.login} • {github.repos.length} REPOS{" "}
+                  @{github.login} / {github.repos.length} REPOS{" "}
                   {github.syncedLive ? "SYNCED" : "CACHED"}
                 </span>
               </BrutalBadge>
             </div>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-[-0.03em] leading-[1.02]">
+            <h2 className="font-display font-medium text-3xl sm:text-5xl uppercase tracking-[-0.03em] leading-[1.02]">
               BUILT &amp; SHIPPED ON{" "}
               <span className="bg-[#FFD600] px-2 border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] inline-block">
                 GITHUB.
@@ -271,16 +251,11 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
           >
             {(
               [
-                { id: "stack", label: "Stack", icon: Layers },
-                { id: "list", label: "Index", icon: List },
-                {
-                  id: "github",
-                  label: `GitHub Live (${github.repos.length})`,
-                  icon: GitBranch,
-                },
+                { id: "stack", label: "Stack" },
+                { id: "list", label: "Index" },
+                { id: "github", label: `GitHub Live (${github.repos.length})` },
               ] as const
             ).map((tab) => {
-              const Icon = tab.icon;
               const isActive = viewMode === tab.id;
               return (
                 <button
@@ -292,7 +267,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   }}
                   data-cursor="CLICK"
                   aria-pressed={isActive}
-                  className="coarse-hit-target relative px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.06em] flex items-center gap-1.5 cursor-pointer z-10"
+                  className="coarse-hit-target relative px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.06em] flex items-center gap-1.5 cursor-pointer z-10"
                 >
                   {isActive && (
                     <motion.span
@@ -301,7 +276,6 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                       className="absolute inset-0 bg-[var(--accent-primary)] border-2 border-[#111111] -z-10"
                     />
                   )}
-                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -335,7 +309,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                     rightSlot={
                       <span
                         style={{ backgroundColor: project.accent }}
-                        className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 text-[#111111]"
+                        className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 text-[#111111]"
                       >
                         UPD {updatedLabel}
                       </span>
@@ -348,22 +322,22 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             style={{ backgroundColor: project.accent }}
-                            className="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 border-2 border-[#111111]"
+                            className="font-mono text-[11px] font-semibold uppercase px-2.5 py-0.5 border-2 border-[#111111]"
                           >
-                            #{project.index} • {project.category}
+                            #{project.index} / {project.category}
                           </span>
                           {liveMeta?.language && (
-                            <span className="font-mono text-[11px] font-bold uppercase px-2 py-0.5 bg-[#FFFDF5] border-2 border-[#111111]">
+                            <span className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 bg-[#FFFDF5] border-2 border-[#111111]">
                               {liveMeta.language}
                             </span>
                           )}
                         </div>
 
                         <div>
-                          <h3 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-[-0.03em] text-[#111111]">
+                          <h3 className="font-display font-medium text-2xl sm:text-3xl uppercase tracking-[-0.03em] text-[#111111]">
                             {project.title}
                           </h3>
-                          <p className="font-mono text-xs font-bold text-[#111111]/70 mt-0.5">
+                          <p className="font-mono text-xs font-semibold text-[#111111]/70 mt-0.5">
                             {project.subtitle}
                           </p>
                         </div>
@@ -379,10 +353,10 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                               key={m.label}
                               className="bg-[#FFFDF5] border-2 border-[#111111] px-2.5 py-1.5"
                             >
-                              <span className="block font-mono text-[10px] uppercase text-[#111111]/55 font-bold">
+                              <span className="block font-mono text-[10px] uppercase text-[#111111]/55 font-semibold">
                                 {m.label}
                               </span>
-                              <span className="block font-mono text-xs font-bold text-[#111111] truncate">
+                              <span className="block font-mono text-xs font-semibold text-[#111111] truncate">
                                 {m.value}
                               </span>
                             </div>
@@ -394,7 +368,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                           {project.techStack.map((tech) => (
                             <span
                               key={tech}
-                              className="px-2 py-0.5 bg-[#FFFDF5] border border-[#111111] font-mono text-[11px] font-bold uppercase"
+                              className="px-2 py-0.5 bg-[#FFFDF5] border border-[#111111] font-mono text-[11px] font-semibold uppercase"
                             >
                               {tech}
                             </span>
@@ -409,8 +383,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                             cursorLabel="VIEW"
                             onClick={() => openProjectDrawer(project)}
                           >
-                            <span>Inspect Architecture</span>
-                            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                            <span>Inspect Architecture -&gt;</span>
                           </BrutalButton>
                           <BrutalButton
                             href={repoUrl}
@@ -429,7 +402,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                               href={project.secondaryRepoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              tone="lime"
+                              tone="tangerine"
                               size="sm"
                               cursorLabel="CLICK"
                               onClick={() => playSfx("click")}
@@ -447,8 +420,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                               size="sm"
                               cursorLabel="VIEW"
                             >
-                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>Live</span>
+                              <span>Live Demo -&gt;</span>
                             </BrutalButton>
                           )}
                         </div>
@@ -483,19 +455,18 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
 
             {/* Quick CTA bar to explore all live GitHub repos */}
             <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-2 border-dashed border-[#111111]/45 bg-white/80 px-5 py-4">
-              <p className="font-mono text-xs sm:text-sm font-bold text-[#111111]">
-                Want to browse all {github.repos.length} public repositories synced directly from{" "}
-                <span className="underline decoration-2">github.com/{github.login}</span>?
+              <p className="font-mono text-xs sm:text-sm font-semibold text-[#111111]">
+                Browse all {github.repos.length} public repositories synced from{" "}
+                <span className="underline decoration-2">github.com/{github.login}</span>.
               </p>
               <BrutalButton
-                tone="lime"
+                tone="sky"
                 size="sm"
                 onClick={() => {
                   playSfx("pop");
                   setViewMode("github");
                 }}
               >
-                <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Open GitHub Live Vault ({github.repos.length})</span>
               </BrutalButton>
             </div>
@@ -528,29 +499,29 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   <div className="md:col-span-7 flex items-start sm:items-center gap-4">
                     <span
                       style={{ backgroundColor: project.accent }}
-                      className="font-mono text-xs font-bold w-9 h-9 border-2 border-[#111111] flex items-center justify-center shrink-0"
+                      className="font-mono text-xs font-semibold w-9 h-9 border-2 border-[#111111] flex items-center justify-center shrink-0"
                     >
                       {project.index}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight text-[#111111]">
+                      <h3 className="font-display font-medium text-xl sm:text-2xl uppercase tracking-tight text-[#111111]">
                         {project.title}
                       </h3>
                       <p className="font-mono text-xs text-[#111111]/70 truncate mt-0.5">
-                        zelphyx/{project.repoName} — {project.subtitle}
+                        zelphyx/{project.repoName} / {project.subtitle}
                       </p>
                     </div>
                   </div>
 
                   <div className="md:col-span-5 flex flex-wrap items-center gap-2 md:justify-end">
-                    <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-1 bg-[#FFFDF5] border-2 border-[#111111]">
+                    <span className="font-mono text-[11px] font-semibold uppercase px-2.5 py-1 bg-[#FFFDF5] border-2 border-[#111111]">
                       {liveMeta?.language ?? project.category}
                     </span>
-                    <span className="font-mono text-[11px] font-bold uppercase px-2 py-1 bg-[#111111] text-[#FFFDF5]">
+                    <span className="font-mono text-[11px] font-semibold uppercase px-2 py-1 bg-[#111111] text-[#FFFDF5]">
                       {liveMeta ? formatShortDate(liveMeta.updatedAt) : project.year}
                     </span>
-                    <span className="w-9 h-9 bg-[#FFFDF5] border-2 border-[#111111] flex items-center justify-center group-hover:translate-x-1 transition-transform shrink-0">
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    <span className="w-9 h-9 bg-[#FFFDF5] border-2 border-[#111111] flex items-center justify-center font-mono text-xs font-semibold group-hover:translate-x-1 transition-transform shrink-0">
+                      -&gt;
                     </span>
                   </div>
                 </button>
@@ -571,7 +542,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               >
                 <div
                   style={{ backgroundColor: hoveredProject.accent }}
-                  className="px-3 py-1.5 border-b-2 border-[#111111] flex items-center justify-between font-mono text-[10px] font-bold uppercase text-[#111111]"
+                  className="px-3 py-1.5 border-b-2 border-[#111111] flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-[#111111]"
                 >
                   <span>PREVIEW // {hoveredProject.title}</span>
                   <span>{hoveredProject.repoName}</span>
@@ -602,12 +573,8 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                 onClick={handleRefreshGitHub}
                 disabled={refreshing}
                 data-cursor="CLICK"
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#C6F91F] text-[#111111] font-mono text-[10px] font-bold uppercase cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#FFD600] text-[#111111] font-mono text-[10px] font-semibold uppercase cursor-pointer disabled:opacity-60"
               >
-                <RefreshCw
-                  className={`w-3 h-3 ${refreshing ? "animate-spin" : ""}`}
-                  aria-hidden="true"
-                />
                 <span>{refreshing ? "Syncing..." : "Re-Sync API"}</span>
               </button>
             }
@@ -616,17 +583,19 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
             {/* Search & Language Filter Toolbar */}
             <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
               <div className="relative flex-1 max-w-md">
-                <Search
-                  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#111111]/60"
+                <span
                   aria-hidden="true"
-                />
+                  className="font-mono text-xs font-semibold absolute left-3 top-1/2 -translate-y-1/2 text-[#111111]/60"
+                >
+                  /
+                </span>
                 <input
                   type="search"
                   value={repoQuery}
                   onChange={(e) => setRepoQuery(e.target.value)}
-                  placeholder="Search repos (e.g. NestJS, IoT, Glucoin, KakiDaki)..."
+                  placeholder="Filter repos (NestJS, IoT, Glucoin, KakiDaki)..."
                   aria-label="Search GitHub repositories"
-                  className="w-full pl-9 pr-3 py-2 bg-white border-2 border-[#111111] font-mono text-xs font-bold placeholder:text-[#111111]/45 outline-none focus:bg-[#FFFDF5]"
+                  className="w-full pl-8 pr-3 py-2 bg-white border-2 border-[#111111] font-mono text-xs font-semibold placeholder:text-[#111111]/45 outline-none focus:bg-[#FFFDF5]"
                 />
               </div>
 
@@ -647,7 +616,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                       }}
                       data-cursor="CLICK"
                       aria-pressed={active}
-                      className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase border-2 border-[#111111] cursor-pointer transition-colors ${
+                      className={`px-2.5 py-1 font-mono text-[11px] font-semibold uppercase border-2 border-[#111111] cursor-pointer transition-colors ${
                         active
                           ? "bg-[var(--accent-primary)] shadow-[2px_2px_0px_#111111]"
                           : "bg-white hover:bg-[#FFFDF5]"
@@ -677,13 +646,15 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-mono text-sm font-bold text-[#111111] break-all group-hover:underline decoration-2">
+                        <h3 className="font-mono text-sm font-medium text-[#111111] break-all group-hover:underline decoration-2">
                           {repo.name}
                         </h3>
-                        <ArrowUpRight
-                          className="w-4 h-4 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        <span
                           aria-hidden="true"
-                        />
+                          className="font-mono text-xs font-semibold shrink-0 transition-transform group-hover:translate-x-0.5"
+                        >
+                          -&gt;
+                        </span>
                       </div>
 
                       <p className="text-xs text-[#111111]/80 leading-relaxed line-clamp-3">
@@ -692,7 +663,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-[#111111]/25 font-mono text-[10px] font-bold uppercase">
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-[#111111]/25 font-mono text-[10px] font-semibold uppercase">
                       <span
                         style={{ backgroundColor: badgeBg }}
                         className="px-2 py-0.5 border border-[#111111] text-[#111111]"
@@ -700,12 +671,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                         {repo.language ?? "REPO"}
                       </span>
                       <span className="inline-flex items-center gap-2 text-[#111111]/65">
-                        {repo.stars > 0 && (
-                          <span className="inline-flex items-center gap-0.5">
-                            <Star className="w-3 h-3" aria-hidden="true" />
-                            {repo.stars}
-                          </span>
-                        )}
+                        {repo.stars > 0 && <span>{repo.stars} stars</span>}
                         <span>{formatShortDate(repo.updatedAt)}</span>
                       </span>
                     </div>
@@ -715,7 +681,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
             </div>
 
             {filteredGitHubRepos.length === 0 && (
-              <p className="font-mono text-xs font-bold text-center py-8 bg-white border-2 border-[#111111]">
+              <p className="font-mono text-xs font-semibold text-center py-8 bg-white border-2 border-[#111111]">
                 No repositories matched &ldquo;{repoQuery}&rdquo;. Try clearing your filter.
               </p>
             )}
@@ -738,10 +704,10 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               className="sticky top-0 z-20 px-5 sm:px-7 py-4 border-b-[3px] border-[#111111] flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-[#111111] text-[#FFFDF5]">
+                <span className="font-mono text-xs font-semibold uppercase px-2.5 py-1 bg-[#111111] text-[#FFFDF5]">
                   #{selectedProject.index}
                 </span>
-                <span className="font-mono text-xs font-bold uppercase truncate">
+                <span className="font-mono text-xs font-semibold uppercase truncate">
                   zelphyx/{selectedProject.repoName}
                 </span>
               </div>
@@ -752,10 +718,9 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   autoFocus
                   data-cursor="CLICK"
                   onClick={() => playSfx("click")}
-                  className="coarse-hit-target inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow] font-mono text-xs font-bold uppercase cursor-pointer"
+                  className="coarse-hit-target inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow] font-mono text-xs font-semibold uppercase cursor-pointer"
                 >
-                  <span>Close</span>
-                  <X className="w-4 h-4" aria-hidden="true" />
+                  <span>Close [X]</span>
                 </button>
               </form>
             </div>
@@ -765,16 +730,16 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               <div>
                 <h1
                   id="project-drawer-title"
-                  className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-[-0.03em]"
+                  className="font-display font-medium text-3xl sm:text-4xl uppercase tracking-[-0.03em]"
                 >
                   {selectedProject.title}
                 </h1>
-                <p className="font-mono text-xs sm:text-sm font-bold text-[#111111]/70 mt-1">
+                <p className="font-mono text-xs sm:text-sm font-semibold text-[#111111]/70 mt-1">
                   {selectedProject.subtitle}
                 </p>
                 {selectedLiveMeta && (
-                  <p className="font-mono text-[11px] font-bold text-[#111111]/65 mt-2">
-                    GitHub Synced • Primary Language: {selectedLiveMeta.language ?? "Multi"} • Last Push:{" "}
+                  <p className="font-mono text-[11px] font-semibold text-[#111111]/65 mt-2">
+                    GitHub Synced / Primary Language: {selectedLiveMeta.language ?? "Multi"} / Last Push:{" "}
                     {formatShortDate(selectedLiveMeta.updatedAt)}
                   </p>
                 )}
@@ -791,7 +756,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               </div>
 
               <div className="bg-white border-2 border-[#111111] p-4 sm:p-5">
-                <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#111111]/65 mb-2">
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#111111]/65 mb-2">
                   // PROBLEM &amp; SOLUTION
                 </h2>
                 <p className="text-sm sm:text-[15px] leading-relaxed text-[#111111]">
@@ -800,19 +765,18 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               </div>
 
               <div>
-                <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] mb-3 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>SYSTEM EXECUTION PIPELINE</span>
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] mb-3">
+                  // SYSTEM EXECUTION PIPELINE
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                   {selectedProject.pipelineFlow.map((node, i) => (
                     <React.Fragment key={node}>
-                      <span className="px-2.5 py-1 bg-[#FFD600] border-2 border-[#111111] font-mono text-xs font-bold">
+                      <span className="px-2.5 py-1 bg-[#FFD600] border-2 border-[#111111] font-mono text-xs font-semibold">
                         {node}
                       </span>
                       {i < selectedProject.pipelineFlow.length - 1 && (
-                        <span aria-hidden="true" className="font-mono font-bold text-sm">
-                          →
+                        <span aria-hidden="true" className="font-mono font-semibold text-sm">
+                          -&gt;
                         </span>
                       )}
                     </React.Fragment>
@@ -821,19 +785,18 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               </div>
 
               <div>
-                <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] mb-3">
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] mb-3">
                   // ARCHITECTURE HIGHLIGHTS
                 </h2>
                 <ul className="space-y-2.5">
-                  {selectedProject.architectureHighlights.map((point) => (
+                  {selectedProject.architectureHighlights.map((point, idx) => (
                     <li
                       key={point}
                       className="flex items-start gap-2.5 bg-white border-2 border-[#111111] p-3 text-sm leading-relaxed"
                     >
-                      <CheckCircle2
-                        className="w-4 h-4 shrink-0 mt-0.5 text-[#111111]"
-                        aria-hidden="true"
-                      />
+                      <span className="font-mono text-xs font-semibold text-[#111111] shrink-0 mt-0.5">
+                        0{idx + 1}.
+                      </span>
                       <span>{point}</span>
                     </li>
                   ))}
@@ -841,14 +804,14 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               </div>
 
               <div>
-                <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] mb-3">
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] mb-3">
                   // TECH STACK
                 </h2>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedProject.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 bg-[#111111] text-[#FFFDF5] font-mono text-xs font-bold uppercase"
+                      className="px-2.5 py-1 bg-[#111111] text-[#FFFDF5] font-mono text-xs font-semibold uppercase"
                     >
                       {tech}
                     </span>
@@ -861,7 +824,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   href={selectedLiveMeta?.htmlUrl ?? selectedProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  tone="lime"
+                  tone="yellow"
                   size="md"
                   cursorLabel="VIEW"
                   onClick={() => playSfx("click")}
@@ -892,8 +855,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                     size="md"
                     cursorLabel="VIEW"
                   >
-                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    <span>Live Demo</span>
+                    <span>Live Demo -&gt;</span>
                   </BrutalButton>
                 )}
               </div>

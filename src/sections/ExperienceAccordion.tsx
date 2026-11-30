@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, Plus } from "lucide-react";
 import {
   EXPERIENCE_CATEGORIES,
   EXPERIENCE_ITEMS,
@@ -35,12 +34,11 @@ export function ExperienceAccordion() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div>
             <BrutalBadge tone="sky" size="sm" flat className="mb-3">
-              <Award className="w-3.5 h-3.5" aria-hidden="true" />
               <span>03 // TRACK RECORD &amp; ARENAS</span>
             </BrutalBadge>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-[-0.03em] leading-[1.02]">
+            <h2 className="font-display font-medium text-3xl sm:text-5xl uppercase tracking-[-0.03em] leading-[1.02]">
               EXPERIENCE, ORGS &amp;{" "}
-              <span className="bg-[#C084FC] px-2 border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] inline-block">
+              <span className="bg-[#38BDF8] px-2 border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111] inline-block">
                 COMPETITIONS.
               </span>
             </h2>
@@ -64,7 +62,7 @@ export function ExperienceAccordion() {
                   }}
                   data-cursor="CLICK"
                   aria-pressed={isSelected}
-                  className="coarse-hit-target relative px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.06em] cursor-pointer z-10"
+                  className="coarse-hit-target relative px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.06em] cursor-pointer z-10"
                 >
                   {isSelected && (
                     <motion.span
@@ -93,7 +91,7 @@ export function ExperienceAccordion() {
                 layout="position"
                 className="border-[3px] border-[#111111] shadow-[6px_6px_0px_#111111] bg-white overflow-hidden"
               >
-                <h3 className="m-0">
+                <h3 className="m-0 font-medium">
                   <button
                     id={triggerId}
                     type="button"
@@ -109,35 +107,35 @@ export function ExperienceAccordion() {
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 min-w-0">
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="font-mono text-xs font-bold w-8 h-7 bg-[#111111] text-[#FFFDF5] flex items-center justify-center">
+                        <span className="font-mono text-xs font-semibold w-8 h-7 bg-[#111111] text-[#FFFDF5] flex items-center justify-center">
                           {item.index}
                         </span>
                         <span
                           style={{ backgroundColor: item.badgeColor }}
-                          className="font-mono text-[10px] font-bold uppercase px-2.5 py-1 border-2 border-[#111111] min-w-[104px] text-center"
+                          className="font-mono text-[10px] font-semibold uppercase px-2.5 py-1 border-2 border-[#111111] min-w-[104px] text-center"
                         >
                           {item.category}
                         </span>
                       </div>
 
                       <div className="min-w-0">
-                        <span className="block font-display font-bold text-lg sm:text-xl uppercase tracking-tight text-[#111111] leading-snug">
+                        <span className="block font-display font-medium text-lg sm:text-xl uppercase tracking-tight text-[#111111] leading-snug">
                           {item.role}
                         </span>
-                        <span className="block font-mono text-xs font-bold text-[#111111]/70 mt-0.5">
-                          {item.organization} • {item.period}
+                        <span className="block font-mono text-xs font-semibold text-[#111111]/70 mt-0.5">
+                          {item.organization} / {item.period}
                         </span>
                       </div>
                     </div>
 
-                    {/* Chunky Mechanical + rotating into × */}
+                    {/* Chunky Mechanical + rotating into x */}
                     <motion.span
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                      className="w-9 h-9 shrink-0 bg-[#FFFDF5] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-center"
+                      className="w-9 h-9 shrink-0 bg-[#FFFDF5] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-center font-mono text-xl font-medium leading-none select-none"
                       aria-hidden="true"
                     >
-                      <Plus className="w-4 h-4 stroke-[3]" />
+                      +
                     </motion.span>
                   </button>
                 </h3>
@@ -160,7 +158,7 @@ export function ExperienceAccordion() {
                         <p className="text-sm sm:text-[15px] font-medium text-[#111111] max-w-3xl leading-relaxed">
                           {item.summary}
                         </p>
-                        <span className="font-mono text-[10px] font-bold uppercase px-2.5 py-1 bg-white border-2 border-[#111111] shrink-0">
+                        <span className="font-mono text-[10px] font-semibold uppercase px-2.5 py-1 bg-white border-2 border-[#111111] shrink-0">
                           {item.highlightTag}
                         </span>
                       </div>
@@ -180,7 +178,7 @@ export function ExperienceAccordion() {
                         {item.stack.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 bg-[#111111] text-[#FFFDF5] font-mono text-[11px] font-bold uppercase"
+                            className="px-2.5 py-0.5 bg-[#111111] text-[#FFFDF5] font-mono text-[11px] font-semibold uppercase"
                           >
                             {tag}
                           </span>

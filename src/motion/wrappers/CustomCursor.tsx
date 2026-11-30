@@ -8,17 +8,17 @@ type CursorMode = "IDLE" | "VIEW" | "DRAG" | "CLICK" | "COPY";
 const MODE_COLORS: Record<CursorMode, string> = {
   IDLE: "var(--accent-primary)",
   CLICK: "#FFD600",
-  VIEW: "#C6F91F",
+  VIEW: "#FF8A3D",
   DRAG: "#38BDF8",
   COPY: "#FF5E5B",
 };
 
 const MODE_TEXT: Record<CursorMode, string> = {
   IDLE: "",
-  CLICK: "CLICK ⏎",
-  VIEW: "VIEW ↗",
-  DRAG: "DRAG ✥",
-  COPY: "COPY ⎘",
+  CLICK: "CLICK",
+  VIEW: "VIEW ->",
+  DRAG: "DRAG",
+  COPY: "COPY",
 };
 
 export function CustomCursor() {
@@ -146,7 +146,7 @@ export function CustomCursor() {
         ref={pillRef}
         data-expanded="false"
         style={{ backgroundColor: "var(--accent-primary)" }}
-        className="border-2 border-[#111111] shadow-[3px_3px_0px_#111111] text-[#111111] font-mono text-[10px] font-bold uppercase tracking-[0.1em] flex items-center justify-center transition-[padding] duration-100 data-[expanded=false]:w-3.5 data-[expanded=false]:h-3.5 data-[expanded=true]:px-2.5 data-[expanded=true]:py-1"
+        className="border-2 border-[#111111] shadow-[3px_3px_0px_#111111] text-[#111111] font-mono text-[10px] font-semibold uppercase tracking-[0.1em] flex items-center justify-center transition-[padding] duration-100 data-[expanded=false]:w-3.5 data-[expanded=false]:h-3.5 data-[expanded=true]:px-2.5 data-[expanded=true]:py-1"
       >
         <span ref={labelRef} className="leading-none whitespace-nowrap" />
       </div>

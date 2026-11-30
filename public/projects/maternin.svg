@@ -4,25 +4,25 @@
   <rect x="44" y="44" width="712" height="54" fill="#111111"/>
   <circle cx="72" cy="71" r="9" fill="#FF5E5B"/>
   <circle cx="98" cy="71" r="9" fill="#FFD600"/>
-  <circle cx="124" cy="71" r="9" fill="#C6F91F"/>
+  <circle cx="124" cy="71" r="9" fill="#38BDF8"/>
   <text x="155" y="77" fill="#FFFDF5" font-family="monospace" font-size="18" font-weight="700">MATERNIN_AI // ANTENATAL_TRIAGE_V2</text>
   <rect x="44" y="118" width="430" height="336" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
   <rect x="68" y="144" width="180" height="32" fill="#FFD600" stroke="#111111" stroke-width="3"/>
   <text x="82" y="165" fill="#111111" font-family="monospace" font-size="14" font-weight="700">CV RISK SCAN: LOW</text>
   <text x="68" y="216" fill="#111111" font-family="sans-serif" font-size="34" font-weight="800">Maternal Care</text>
   <text x="68" y="254" fill="#111111" font-family="sans-serif" font-size="34" font-weight="800">AI Screening</text>
-  <rect x="68" y="282" width="380" height="64" fill="#C6F91F" stroke="#111111" stroke-width="3"/>
+  <rect x="68" y="282" width="380" height="64" fill="#FF8A3D" stroke="#111111" stroke-width="3"/>
   <text x="84" y="310" fill="#111111" font-family="monospace" font-size="14" font-weight="700">&gt; RAG PROTOCOL: VERIFIED WHO/KIA</text>
   <text x="84" y="332" fill="#111111" font-family="monospace" font-size="13" font-weight="600">&gt; CONFIDENCE SCORE: 98.4%</text>
   <rect x="68" y="366" width="176" height="58" fill="#38BDF8" stroke="#111111" stroke-width="3"/>
   <text x="84" y="401" fill="#111111" font-family="monospace" font-size="16" font-weight="700">VISION MODEL</text>
-  <rect x="260" y="366" width="188" height="58" fill="#C084FC" stroke="#111111" stroke-width="3"/>
+  <rect x="260" y="366" width="188" height="58" fill="#E9DFC8" stroke="#111111" stroke-width="3"/>
   <text x="276" y="401" fill="#111111" font-family="monospace" font-size="16" font-weight="700">LLM ASSISTANT</text>
   <rect x="494" y="118" width="262" height="158" fill="#FFD600" stroke="#111111" stroke-width="5"/>
   <text x="516" y="158" fill="#111111" font-family="monospace" font-size="15" font-weight="700">VITALS TELEMETRY</text>
   <polyline points="516,232 555,212 590,226 630,176 668,195 728,166" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="square"/>
   <rect x="494" y="296" width="262" height="158" fill="#111111"/>
-  <text x="516" y="338" fill="#C6F91F" font-family="monospace" font-size="16" font-weight="700">[GEMASTIK TRACK]</text>
+  <text x="516" y="338" fill="#FF8A3D" font-family="monospace" font-size="16" font-weight="700">[GEMASTIK TRACK]</text>
   <text x="516" y="374" fill="#FFFDF5" font-family="monospace" font-size="14">• Antenatal Checkups</text>
   <text x="516" y="402" fill="#FFFDF5" font-family="monospace" font-size="14">• Early Risk Triage</text>
   <text x="516" y="430" fill="#FFFDF5" font-family="monospace" font-size="14">• Grounded Care Chat</text>

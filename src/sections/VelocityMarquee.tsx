@@ -12,7 +12,6 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 import { MARQUEE_BOTTOM, MARQUEE_TOP } from "@/data/portfolio";
 import { playSfx } from "@/lib/brutalSfx";
 
@@ -79,7 +78,7 @@ function TickerTrack({
 
   const separatorClass =
     tone === "ink"
-      ? "bg-[#C6F91F] text-[#111111]"
+      ? "bg-[#FF8A3D] text-[#111111]"
       : "bg-[#111111] text-[#FFFDF5]";
 
   return (
@@ -92,14 +91,14 @@ function TickerTrack({
       >
         {repeated.map((item, idx) => (
           <div key={`${item}-${idx}`} className="inline-flex items-center">
-            <span className="font-display font-bold text-base sm:text-xl uppercase tracking-tight px-5">
+            <span className="font-display font-medium text-base sm:text-xl uppercase tracking-tight px-5">
               {item}
             </span>
             <span
               aria-hidden="true"
-              className={`font-mono text-[10px] font-bold px-1.5 py-0.5 border-2 border-[#111111] ${separatorClass}`}
+              className={`font-mono text-[10px] font-semibold px-1.5 py-0.5 border-2 border-[#111111] ${separatorClass}`}
             >
-              ✦
+              /
             </span>
           </div>
         ))}
@@ -147,19 +146,9 @@ export function VelocityMarquee() {
             setIsPaused((prev) => !prev);
           }}
           data-cursor="CLICK"
-          className="coarse-hit-target inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow] font-mono text-[11px] font-bold uppercase cursor-pointer"
+          className="coarse-hit-target inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFFDF5] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-[translate,box-shadow] font-mono text-[11px] font-semibold uppercase cursor-pointer"
         >
-          {isPaused ? (
-            <>
-              <Play className="w-3 h-3" aria-hidden="true" />
-              <span>Play Ticker</span>
-            </>
-          ) : (
-            <>
-              <Pause className="w-3 h-3" aria-hidden="true" />
-              <span>Pause Ticker</span>
-            </>
-          )}
+          <span>{isPaused ? "[>] Play Ticker" : "[||] Pause Ticker"}</span>
         </button>
       </div>
     </section>

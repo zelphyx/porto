@@ -5,11 +5,11 @@ const BUTTON_TONES: Record<BrutalTone, string> = {
   primary: "bg-[var(--accent-primary)] text-[#111111]",
   paper: "bg-[#FFFDF5] text-[#111111]",
   white: "bg-white text-[#111111]",
-  lime: "bg-[#C6F91F] text-[#111111]",
   yellow: "bg-[#FFD600] text-[#111111]",
   coral: "bg-[#FF5E5B] text-[#111111]",
   sky: "bg-[#38BDF8] text-[#111111]",
-  violet: "bg-[#C084FC] text-[#111111]",
+  tangerine: "bg-[#FF8A3D] text-[#111111]",
+  sand: "bg-[#E9DFC8] text-[#111111]",
   ink: "bg-[#111111] text-[#FFFDF5]",
 };
 
@@ -52,7 +52,7 @@ export function BrutalButton(props: BrutalButtonProps) {
   } = props;
 
   const baseClasses = [
-    "coarse-hit-target inline-flex items-center justify-center font-mono font-bold uppercase tracking-[0.08em]",
+    "coarse-hit-target inline-flex items-center justify-center font-mono font-semibold uppercase tracking-[0.08em]",
     "border-[3px] border-[#111111] shadow-[4px_4px_0px_#111111]",
     "transition-[translate,transform,box-shadow,background-color] duration-150 ease-out",
     "hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[0px_0px_0px_#111111]",
