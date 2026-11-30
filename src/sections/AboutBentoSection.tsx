@@ -270,9 +270,9 @@ function InteractiveArchitectureCard() {
           <p className="text-sm text-[#111111]/80 leading-relaxed">
             Informatics undergraduate at{" "}
             <strong className="font-semibold underline decoration-2 decoration-[#FF5E5B]">
-              Universitas Diponegoro (UNDIP)
+              Universitas Diponegoro (GPA 3.63)
             </strong>{" "}
-            building modular APIs, data pipelines, and grounded retrieval services.
+            building NestJS and Laravel backends alongside Python FastAPI vision and RAG services.
           </p>
         </div>
 

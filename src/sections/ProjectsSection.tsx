@@ -211,9 +211,10 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
     setSelectedProject(project);
   };
 
-  const selectedLiveMeta = selectedProject
-    ? repoLookup.get(selectedProject.repoName.toLowerCase())
-    : undefined;
+  const selectedLiveMeta =
+    selectedProject && selectedProject.repoName
+      ? repoLookup.get(selectedProject.repoName.toLowerCase())
+      : undefined;
 
   return (
     <section
@@ -287,23 +288,26 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
         {viewMode === "stack" && (
           <div className="space-y-6 pb-2">
             {FEATURED_PROJECTS.map((project, idx) => {
-              const liveMeta = repoLookup.get(project.repoName.toLowerCase());
+              const liveMeta = project.repoName
+                ? repoLookup.get(project.repoName.toLowerCase())
+                : undefined;
               const repoUrl = liveMeta?.htmlUrl ?? project.githubUrl;
-              const liveDemoUrl = liveMeta?.homepage ?? project.liveUrl;
+              const liveDemoUrl = project.liveUrl ?? liveMeta?.homepage ?? undefined;
               const updatedLabel = liveMeta
                 ? formatShortDate(liveMeta.updatedAt)
                 : project.year;
+              const windowSlug = project.repoName ?? project.contextBadge;
 
               return (
                 <div
                   key={project.id}
                   style={{
-                    top: `calc(5.65rem + ${idx * 0.95}rem)`,
+                    top: `calc(5.5rem + ${Math.min(idx, 5) * 0.7}rem)`,
                   }}
                   className="md:sticky"
                 >
                   <BrutalWindow
-                    title={`PROJECT_${project.index} // ${project.repoName}`}
+                    title={`PROJECT_${project.index} // ${windowSlug}`}
                     headerTone="ink"
                     bodyTone="white"
                     rightSlot={
@@ -311,7 +315,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                         style={{ backgroundColor: project.accent }}
                         className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 text-[#111111]"
                       >
-                        UPD {updatedLabel}
+                        {liveMeta ? `UPD ${updatedLabel}` : project.year}
                       </span>
                     }
                     bodyClassName="p-5 sm:p-6"
@@ -325,6 +329,9 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                             className="font-mono text-[11px] font-semibold uppercase px-2.5 py-0.5 border-2 border-[#111111]"
                           >
                             #{project.index} / {project.category}
+                          </span>
+                          <span className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 bg-[#FFFDF5] border-2 border-[#111111]">
+                            {project.role}
                           </span>
                           {liveMeta?.language && (
                             <span className="font-mono text-[11px] font-semibold uppercase px-2 py-0.5 bg-[#FFFDF5] border-2 border-[#111111]">
@@ -383,20 +390,35 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                             cursorLabel="VIEW"
                             onClick={() => openProjectDrawer(project)}
                           >
-                            <span>Inspect Architecture -&gt;</span>
+                            <span>Inspect Details -&gt;</span>
                           </BrutalButton>
-                          <BrutalButton
-                            href={repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            tone="paper"
-                            size="sm"
-                            cursorLabel="CLICK"
-                            onClick={() => playSfx("click")}
-                          >
-                            <GithubIcon className="w-3.5 h-3.5" />
-                            <span>{project.repoName}</span>
-                          </BrutalButton>
+                          {liveDemoUrl && (
+                            <BrutalButton
+                              href={liveDemoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tone="sky"
+                              size="sm"
+                              cursorLabel="VIEW"
+                              onClick={() => playSfx("click")}
+                            >
+                              <span>Live Site -&gt;</span>
+                            </BrutalButton>
+                          )}
+                          {repoUrl && (
+                            <BrutalButton
+                              href={repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tone="paper"
+                              size="sm"
+                              cursorLabel="CLICK"
+                              onClick={() => playSfx("click")}
+                            >
+                              <GithubIcon className="w-3.5 h-3.5" />
+                              <span>{project.repoName ?? "GitHub"}</span>
+                            </BrutalButton>
+                          )}
                           {project.secondaryRepoUrl && project.secondaryRepoName && (
                             <BrutalButton
                               href={project.secondaryRepoUrl}
@@ -409,18 +431,6 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                             >
                               <GithubIcon className="w-3.5 h-3.5" />
                               <span>{project.secondaryRepoName}</span>
-                            </BrutalButton>
-                          )}
-                          {liveDemoUrl !== repoUrl && (
-                            <BrutalButton
-                              href={liveDemoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              tone="sky"
-                              size="sm"
-                              cursorLabel="VIEW"
-                            >
-                              <span>Live Demo -&gt;</span>
                             </BrutalButton>
                           )}
                         </div>
@@ -481,7 +491,9 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
             className="relative border-[3px] border-[#111111] shadow-[8px_8px_0px_#111111] bg-white divide-y-[2.5px] divide-[#111111]"
           >
             {FEATURED_PROJECTS.map((project) => {
-              const liveMeta = repoLookup.get(project.repoName.toLowerCase());
+              const liveMeta = project.repoName
+                ? repoLookup.get(project.repoName.toLowerCase())
+                : undefined;
               return (
                 <button
                   key={project.id}
@@ -508,14 +520,14 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                         {project.title}
                       </h3>
                       <p className="font-mono text-xs text-[#111111]/70 truncate mt-0.5">
-                        zelphyx/{project.repoName} / {project.subtitle}
+                        {project.repoName ? `zelphyx/${project.repoName}` : project.contextBadge} / {project.subtitle}
                       </p>
                     </div>
                   </div>
 
                   <div className="md:col-span-5 flex flex-wrap items-center gap-2 md:justify-end">
                     <span className="font-mono text-[11px] font-semibold uppercase px-2.5 py-1 bg-[#FFFDF5] border-2 border-[#111111]">
-                      {liveMeta?.language ?? project.category}
+                      {project.role}
                     </span>
                     <span className="font-mono text-[11px] font-semibold uppercase px-2 py-1 bg-[#111111] text-[#FFFDF5]">
                       {liveMeta ? formatShortDate(liveMeta.updatedAt) : project.year}
@@ -545,7 +557,7 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   className="px-3 py-1.5 border-b-2 border-[#111111] flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-[#111111]"
                 >
                   <span>PREVIEW // {hoveredProject.title}</span>
-                  <span>{hoveredProject.repoName}</span>
+                  <span>{hoveredProject.repoName ?? hoveredProject.year}</span>
                 </div>
                 <div className="aspect-[16/10] bg-[#111111] overflow-hidden">
                   <img
@@ -708,7 +720,9 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                   #{selectedProject.index}
                 </span>
                 <span className="font-mono text-xs font-semibold uppercase truncate">
-                  zelphyx/{selectedProject.repoName}
+                  {selectedProject.repoName
+                    ? `zelphyx/${selectedProject.repoName}`
+                    : selectedProject.contextBadge}
                 </span>
               </div>
 
@@ -820,21 +834,9 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
               </div>
 
               <div className="pt-4 border-t-[3px] border-[#111111] flex flex-wrap gap-3">
-                <BrutalButton
-                  href={selectedLiveMeta?.htmlUrl ?? selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tone="yellow"
-                  size="md"
-                  cursorLabel="VIEW"
-                  onClick={() => playSfx("click")}
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>Open {selectedProject.repoName}</span>
-                </BrutalButton>
-                {selectedProject.secondaryRepoUrl && selectedProject.secondaryRepoName && (
+                {(selectedProject.liveUrl || selectedLiveMeta?.homepage) && (
                   <BrutalButton
-                    href={selectedProject.secondaryRepoUrl}
+                    href={selectedProject.liveUrl ?? selectedLiveMeta?.homepage ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
                     tone="sky"
@@ -842,20 +844,35 @@ export function ProjectsSection({ initialGitHub }: ProjectsSectionProps) {
                     cursorLabel="VIEW"
                     onClick={() => playSfx("click")}
                   >
-                    <GithubIcon className="w-4 h-4" />
-                    <span>Open {selectedProject.secondaryRepoName}</span>
+                    <span>Open Live Site -&gt;</span>
                   </BrutalButton>
                 )}
-                {selectedLiveMeta?.homepage && (
+                {(selectedLiveMeta?.htmlUrl || selectedProject.githubUrl) && (
                   <BrutalButton
-                    href={selectedLiveMeta.homepage}
+                    href={selectedLiveMeta?.htmlUrl ?? selectedProject.githubUrl ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    tone="white"
+                    tone="yellow"
                     size="md"
                     cursorLabel="VIEW"
+                    onClick={() => playSfx("click")}
                   >
-                    <span>Live Demo -&gt;</span>
+                    <GithubIcon className="w-4 h-4" />
+                    <span>Open {selectedProject.repoName ?? "Repository"}</span>
+                  </BrutalButton>
+                )}
+                {selectedProject.secondaryRepoUrl && selectedProject.secondaryRepoName && (
+                  <BrutalButton
+                    href={selectedProject.secondaryRepoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tone="tangerine"
+                    size="md"
+                    cursorLabel="VIEW"
+                    onClick={() => playSfx("click")}
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    <span>Open {selectedProject.secondaryRepoName}</span>
                   </BrutalButton>
                 )}
               </div>

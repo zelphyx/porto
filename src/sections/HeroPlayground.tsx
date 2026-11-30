@@ -268,7 +268,7 @@ export function HeroPlayground({
 
               {/* Core Stack Tags */}
               <div className="flex flex-wrap gap-1.5">
-                {["NestJS", "Next.js", "Prisma", "PostgreSQL", "BullMQ", "Python AI"].map(
+                {["TypeScript", "NestJS", "Laravel", "Python", "FastAPI", "PostgreSQL"].map(
                   (tag) => (
                     <span
                       key={tag}

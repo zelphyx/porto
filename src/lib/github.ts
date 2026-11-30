@@ -171,23 +171,23 @@ export const FALLBACK_GITHUB_REPOS: GitHubRepoSummary[] = [
 // Enrich repos whose GitHub description field is currently empty so cards always read cleanly
 const CURATED_DESCRIPTIONS: Record<string, string> = {
   "IGate-Backend":
-    "Event ticketing backend for IGATE built with NestJS, Prisma, BullMQ queue workers, and DOKU payment gateway.",
+    "Event ticketing backend for HMIF UNDIP (igate.hmifundip.com) built with NestJS, TypeScript, and MySQL.",
   "LeaveLight-IoT":
     "Sensorless Android IoT and ML energy conservation system detecting empty rooms with lights still on.",
   "AI-Neurocare":
-    "Clinical Screening, Gap Detection, AI Insight, and Tele-Rehabilitation Platform (TypeScript + Docker).",
+    "Early stroke symptom detection and post-stroke care platform built for JOINTS UGM Hackathon (TypeScript, Python FastAPI, PPG Engine, Docker).",
   "BaraMomentum_BE":
-    "Official BEM FSM UNDIP 2026 (Kabinet Bara Momentum) Backend API and CMS with NestJS, Prisma, Argon2, and S3.",
+    "Official BEM FSM UNDIP 2026 (bemfsmundip.com) backend built with NestJS, Prisma, PostgreSQL, and Docker.",
   "BEMFSM_KABINETBARAMOMENTUM-BE":
     "Initial backend repository for BEM FSM UNDIP Kabinet Bara Momentum web platform.",
   "Maternin-AI-Service":
-    "Gemastik XIX RPL maternal health risk screening and antenatal triage service (Python CV + LLM).",
+    "Gemastik XIX Software Development maternal pregnancy monitoring service built with Python, FastAPI, Computer Vision, LLM/RAG, and Docker.",
   "KakiDaki-BE":
-    "KakiDaki mountain hiking readiness and training plan backend (NestJS, Prisma, Gemini AI, Google Fit, Midtrans).",
+    "Garuda Hacks 7.0 pre-climb mountain condition tracking and readiness backend (NestJS, Prisma, PostgreSQL, Gemini AI, Google Fit, Midtrans).",
   "Glucoin-BE":
-    "GlucoIn core backend (NestJS, Prisma, PostgreSQL, Socket.IO, Lab OCR, OTP verification, and Gemini AI).",
+    "GlucoIn early diabetes detection backend for Techcomfest & Dinacom 11.0 (Prisma, PostgreSQL, Socket.IO, OCR, Gemini AI).",
   "Glucoin-AI":
-    "GlucoIn Python AI microservice for deep-learning diabetes detection and contextual health chat.",
+    "GlucoIn Python FastAPI computer vision and clinical chat microservice for early diabetes detection.",
   "RUANG-FE":
     "Flutter mobile crowdfunding and campus campaign app designed for Diponegoro University students.",
   "intern-backend":
@@ -195,7 +195,7 @@ const CURATED_DESCRIPTIONS: Record<string, string> = {
   "TugasKelompok_IoT":
     "Python IoT telemetry and sensor processing project for Informatics coursework at UNDIP.",
   "NeaRUS":
-    "Laravel and MySQL boarding house reservation backend for SMK Raden Umar Said students.",
+    "Laravel boarding house rental backend for students around SMK Raden Umar Said Kudus (SMK Final Project).",
 };
 
 interface RawGitHubRepo {

@@ -228,7 +228,7 @@ export function InteractiveFooter() {
               <span>LinkedIn</span>
             </BrutalButton>
             <BrutalButton
-              href="https://instagram.com/rzq_19_"
+              href={PROFILE.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               tone="coral"
@@ -256,7 +256,7 @@ export function InteractiveFooter() {
           <div>
             <p>Copyright {new Date().getFullYear()} {PROFILE.fullName}</p>
             <p className="text-[#111111]/70 text-[11px] mt-0.5">
-              TYPESCRIPT / NESTJS / POSTGRESQL / PYTHON AI / GITHUB SYNC
+              TYPESCRIPT / NESTJS / LARAVEL / PYTHON FASTAPI / GITHUB SYNC
             </p>
           </div>
 
