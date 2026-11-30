@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#FFFDF5"/>
+  <rect x="24" y="24" width="752" height="452" fill="#C6F91F" stroke="#111111" stroke-width="6"/>
+  <rect x="44" y="44" width="712" height="54" fill="#111111"/>
+  <circle cx="72" cy="71" r="9" fill="#FF5E5B"/>
+  <circle cx="98" cy="71" r="9" fill="#FFD600"/>
+  <circle cx="124" cy="71" r="9" fill="#C6F91F"/>
+  <text x="155" y="77" fill="#FFFDF5" font-family="monospace" font-size="18" font-weight="700">BEM_FSM_UNDIP // CAMPUS_PORTAL_CORE</text>
+  <rect x="46" y="120" width="708" height="120" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+  <rect x="68" y="144" width="154" height="30" fill="#38BDF8" stroke="#111111" stroke-width="3"/>
+  <text x="82" y="164" fill="#111111" font-family="monospace" font-size="13" font-weight="700">UNDIP OFFICIAL</text>
+  <text x="68" y="212" fill="#111111" font-family="sans-serif" font-size="34" font-weight="800">BEM FSM UNDIP PORTAL &amp; CMS</text>
+  <rect x="46" y="260" width="224" height="192" fill="#FFD600" stroke="#111111" stroke-width="5"/>
+  <text x="66" y="302" fill="#111111" font-family="monospace" font-size="15" font-weight="700">MINISTRIES</text>
+  <text x="66" y="348" fill="#111111" font-family="sans-serif" font-size="40" font-weight="800">10+ DEPTS</text>
+  <text x="66" y="388" fill="#111111" font-family="monospace" font-size="13">RBAC Publishing</text>
+  <rect x="288" y="260" width="224" height="192" fill="#38BDF8" stroke="#111111" stroke-width="5"/>
+  <text x="308" y="302" fill="#111111" font-family="monospace" font-size="15" font-weight="700">BACKEND API</text>
+  <text x="308" y="348" fill="#111111" font-family="sans-serif" font-size="36" font-weight="800">PRISMA DB</text>
+  <text x="308" y="388" fill="#111111" font-family="monospace" font-size="13">PostgreSQL + Docker</text>
+  <rect x="530" y="260" width="224" height="192" fill="#111111"/>
+  <text x="550" y="302" fill="#C6F91F" font-family="monospace" font-size="15" font-weight="700">SERVICES</text>
+  <text x="550" y="342" fill="#FFFDF5" font-family="monospace" font-size="14">• Student Advocacy</text>
+  <text x="550" y="372" fill="#FFFDF5" font-family="monospace" font-size="14">• Event Releases</text>
+  <text x="550" y="402" fill="#FFFDF5" font-family="monospace" font-size="14">• Open Recruitment</text>
+</svg>

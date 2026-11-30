@@ -1,16 +1,24 @@
-# React + Vite
+# Ilhami Rizqy Romadzoni Astiko — Portfolio v3.0
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Playful Neobrutalist developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `src/data/portfolio.ts` — Single source of truth for profile, stickers, terminal presets, projects, and experience.
+- `src/ui/brutalist-primitives/` — Reusable `BrutalCard`, `BrutalButton`, `BrutalBadge`, and `BrutalWindow` primitives.
+- `src/motion/wrappers/` — Zero-rerender `MotionValue` wrappers (`CustomCursor`, `MagneticWrapper`, `TiltCardWrapper`, `KineticText`, `MotionProvider`).
+- `src/sections/` — Distinct per-section interactive modules (`NavbarChrome`, `HeroPlayground`, `VelocityMarquee`, `AboutBentoSection`, `ProjectsSection`, `ExperienceAccordion`, `InteractiveFooter`).
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Build for production:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm run start
+```

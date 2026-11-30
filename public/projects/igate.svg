@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#FFFDF5"/>
+  <rect x="24" y="24" width="752" height="452" fill="#FFD600" stroke="#111111" stroke-width="6"/>
+  <rect x="44" y="44" width="712" height="54" fill="#111111"/>
+  <circle cx="72" cy="71" r="9" fill="#FF5E5B"/>
+  <circle cx="98" cy="71" r="9" fill="#FFD600"/>
+  <circle cx="124" cy="71" r="9" fill="#C6F91F"/>
+  <text x="155" y="77" fill="#FFFDF5" font-family="monospace" font-size="18" font-weight="700">I-GATE // TICKETING_AND_MERCHANT_GATEWAY</text>
+  <rect x="48" y="122" width="460" height="328" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+  <rect x="72" y="148" width="190" height="32" fill="#C6F91F" stroke="#111111" stroke-width="3"/>
+  <text x="86" y="169" fill="#111111" font-family="monospace" font-size="14" font-weight="700">WEBHOOK: 200 PAID</text>
+  <text x="72" y="222" fill="#111111" font-family="sans-serif" font-size="38" font-weight="800">ATOMIC EVENT</text>
+  <text x="72" y="264" fill="#111111" font-family="sans-serif" font-size="38" font-weight="800">TICKETING</text>
+  <line x1="72" y1="292" x2="484" y2="292" stroke="#111111" stroke-width="4" stroke-dasharray="10,8"/>
+  <rect x="72" y="316" width="194" height="104" fill="#38BDF8" stroke="#111111" stroke-width="4"/>
+  <text x="90" y="352" fill="#111111" font-family="monospace" font-size="14" font-weight="700">MERCHANT PAY</text>
+  <text x="90" y="384" fill="#111111" font-family="sans-serif" font-size="24" font-weight="800">QRIS / VA</text>
+  <rect x="286" y="316" width="198" height="104" fill="#C084FC" stroke="#111111" stroke-width="4"/>
+  <text x="304" y="352" fill="#111111" font-family="monospace" font-size="14" font-weight="700">QUOTA LOCK</text>
+  <text x="304" y="384" fill="#111111" font-family="sans-serif" font-size="24" font-weight="800">0 OVERSELL</text>
+  <rect x="530" y="122" width="222" height="328" fill="#111111"/>
+  <rect x="556" y="148" width="170" height="170" fill="#FFFDF5" stroke="#C6F91F" stroke-width="4"/>
+  <rect x="576" y="168" width="42" height="42" fill="#111111"/>
+  <rect x="664" y="168" width="42" height="42" fill="#111111"/>
+  <rect x="576" y="256" width="42" height="42" fill="#111111"/>
+  <rect x="628" y="220" width="28" height="28" fill="#FF5E5B"/>
+  <rect x="666" y="260" width="36" height="36" fill="#111111"/>
+  <text x="556" y="358" fill="#FFD600" font-family="monospace" font-size="16" font-weight="700">VIP PASS #0492</text>
+  <text x="556" y="388" fill="#FFFDF5" font-family="monospace" font-size="13">GATE: VERIFIED ✓</text>
+  <text x="556" y="416" fill="#C6F91F" font-family="monospace" font-size="13">ADMIN SYNC LIVE</text>
+</svg>

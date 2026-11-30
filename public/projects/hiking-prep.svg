@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#FFFDF5"/>
+  <rect x="24" y="24" width="752" height="452" fill="#C084FC" stroke="#111111" stroke-width="6"/>
+  <rect x="44" y="44" width="712" height="54" fill="#111111"/>
+  <circle cx="72" cy="71" r="9" fill="#FF5E5B"/>
+  <circle cx="98" cy="71" r="9" fill="#FFD600"/>
+  <circle cx="124" cy="71" r="9" fill="#C6F91F"/>
+  <text x="155" y="77" fill="#FFFDF5" font-family="monospace" font-size="18" font-weight="700">SUMMIT_PACE // GARUDA_HACKS_BUILD</text>
+  <rect x="46" y="120" width="456" height="332" fill="#FFFDF5" stroke="#111111" stroke-width="5"/>
+  <circle cx="412" cy="186" r="36" fill="#FFD600" stroke="#111111" stroke-width="4"/>
+  <polygon points="76,412 204,228 286,316 378,184 476,412" fill="#C6F91F" stroke="#111111" stroke-width="5" stroke-linejoin="miter"/>
+  <polyline points="116,396 198,278 274,342 378,196" fill="none" stroke="#FF5E5B" stroke-width="5" stroke-dasharray="10,6"/>
+  <rect x="68" y="142" width="220" height="36" fill="#111111"/>
+  <text x="82" y="165" fill="#FFD600" font-family="monospace" font-size="14" font-weight="700">SUNRISE ETA: 05:24 WIB</text>
+  <rect x="522" y="120" width="232" height="156" fill="#FFD600" stroke="#111111" stroke-width="5"/>
+  <text x="542" y="158" fill="#111111" font-family="monospace" font-size="14" font-weight="700">ELEVATION GAIN</text>
+  <text x="542" y="210" fill="#111111" font-family="sans-serif" font-size="40" font-weight="800">+1,420m</text>
+  <text x="542" y="246" fill="#111111" font-family="monospace" font-size="13">START: 01:10 BASECAMP</text>
+  <rect x="522" y="296" width="232" height="156" fill="#38BDF8" stroke="#111111" stroke-width="5"/>
+  <text x="542" y="334" fill="#111111" font-family="monospace" font-size="14" font-weight="700">PACK LOADOUT</text>
+  <text x="542" y="384" fill="#111111" font-family="sans-serif" font-size="36" font-weight="800">11.4 KG</text>
+  <text x="542" y="422" fill="#111111" font-family="monospace" font-size="13">READY SCORE: 94/100</text>
+</svg>
